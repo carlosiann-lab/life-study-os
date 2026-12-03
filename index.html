@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life & Study OS — Organização Acadêmica, Férias & Performance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#F6F7FB',
+                        deep: '#141136',
+                        indigoBrand: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F6F7FB;
+            color: #111827;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        @keyframes pulse-critical {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.25); }
+            50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+        }
+        .critical-pulse {
+            animation: pulse-critical 2s infinite;
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigoBrand-100 selection:text-indigoBrand-700">
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TELA DE BLOQUEIO & SENHA DE ADMINISTRADOR (TELA DIVIDIDA)          -->
+    <!-- ===================================================================== -->
+    <div id="auth-screen" class="fixed inset-0 z-50 bg-[#F6F7FB] flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            
+            <!-- Coluna Esquerda: Identidade Escura (#141136) -->
+            <div class="md:col-span-6 bg-[#141136] text-white p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-2xl bg-indigoBrand-600 flex items-center justify-center shadow-lg shadow-indigoBrand-600/30">
+                            <i data-lucide="calendar-check-2" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="font-heading text-xl font-extrabold tracking-tight">Life & Study OS</span>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                        Seu painel pessoal para organizar a rotina, os estudos e o bem-estar — tudo salvo automaticamente neste dispositivo.
+                    </p>
+
+                    <ul class="space-y-4 text-sm text-slate-200">
+                        <li class="flex items-start gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="timer" class="w-4 h-4 text-indigo-300"></i>
+                            </div>
+                            <span>Pomodoro por ciclos integrado ao Ciclo de Estudos, pesos e metas de horas semanais</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="layers" class="w-4 h-4 text-emerald-300"></i>
+                            </div>
+                            <span>Dois modos independentes: <strong>Semestre Rolando</strong> e <strong>Férias</strong> (leitura, idiomas e aperfeiçoamento)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="radar" class="w-4 h-4 text-amber-300"></i>
+                            </div>
+                            <span>Calendário mensal, controle de faltas, trabalhos em grupo, resumos e radar de urgência</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-8 mt-8 border-t border-white/10 text-xs text-slate-400 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Seus dados nunca saem deste dispositivo.</span>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Formulário Branco -->
+            <div class="md:col-span-6 p-8 sm:p-10 flex flex-col justify-center bg-white">
+                <div class="w-12 h-12 rounded-2xl bg-indigoBrand-50 text-indigoBrand-600 flex items-center justify-center mb-5">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+
+                <!-- Formulário Primeiro Acesso (Criar Senha) -->
+                <form id="form-setup-password" class="space-y-4 hidden">
+                    <div>
+                        <h1 class="font-heading text-2xl font-extrabold text-slate-900">Crie sua senha de administrador</h1>
+                        <p class="text-sm text-slate-500 mt-1">Ela protege seu painel neste dispositivo. Guarde-a bem.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nova senha</label>
+                        <div class="relative">
+                            <input type="password" id="setup-pwd-1" placeholder="Mínimo de 4 caracteres" required minlength="4"
+                                class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand-600 focus:border-indigoBrand-600 pr-10">
+                            <button type="button" onclick="togglePwdVisibility('setup-pwd-1')" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Confirmar senha</label>
+                        <div class="relative">
+                            <input type="password" id="setup-pwd-2" placeholder="Repita a senha" required minlength="4"
+                                class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand-600 focus:border-indigoBrand-600 pr-10">
+                            <button type="button" onclick="togglePwdVisibility('setup-pwd-2')" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="setup-pwd-error" class="text-xs text-red-600 font-semibold hidden"></p>
+
+                    <button type="submit" class="w-full py-3.5 px-4 bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white font-semibold rounded-xl text-sm shadow-md shadow-indigoBrand-600/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span>Criar senha e entrar</span>
+                    </button>
+                </form>
+
+                <!-- Formulário Login (Visitas Seguintes) -->
+                <form id="form-login-password" class="space-y-4 hidden">
+                    <div>
+                        <h1 class="font-heading text-2xl font-extrabold text-slate-900">Painel Protegido</h1>
+                        <p class="text-sm text-slate-500 mt-1">Digite sua senha de administrador para liberar sua rotina.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Senha de acesso</label>
+                        <div class="relative">
+                            <input type="password" id="login-pwd-input" placeholder="Digite sua senha..." required
+                                class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigoBrand-600 focus:border-indigoBrand-600 pr-10">
+                            <button type="button" onclick="togglePwdVisibility('login-pwd-input')" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="login-pwd-error" class="text-xs text-red-600 font-semibold hidden"></p>
+
+                    <button type="submit" class="w-full py-3.5 px-4 bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white font-semibold rounded-xl text-sm shadow-md shadow-indigoBrand-600/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="unlock" class="w-4 h-4"></i>
+                        <span>Entrar no painel</span>
+                    </button>
+
+                    <div class="pt-4 border-t border-slate-100 text-center">
+                        <button type="button" id="btn-open-reset-modal" class="text-xs text-slate-400 hover:text-red-600 transition underline">
+                            Esqueci minha senha (resetar dados locais)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APLICAÇÃO PRINCIPAL                                                   -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+        <!-- CABEÇALHO SUPERIOR -->
+        <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- Marca + Seletor das 2 Grandes Abas de Contexto (Semestre Rolando vs Férias) -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-indigoBrand-600 text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-slate-900 text-lg tracking-tight">Life & Study OS</span>
+                    </div>
+
+                    <!-- GRANDES ABAS DE CONTEXTO GLOBAL -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
+                        <button data-global-mode="semestre" class="global-mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigoBrand-700 shadow-sm">
+                            <span>📚 Semestre Rolando</span>
+                        </button>
+                        <button data-global-mode="ferias" class="global-mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                            <span>🌴 Férias</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navegação Secundária em Pílulas -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto py-1 order-3 lg:order-2 w-full lg:w-auto">
+                    <button data-nav="visao" class="nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-indigoBrand-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>Visão Geral & Pomodoro</span>
+                    </button>
+                    <button data-nav="ciclo" class="nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap transition">
+                        <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                        <span id="nav-ciclo-label">Ciclo & Metas Semanais</span>
+                    </button>
+                    <button data-nav="cronogramas" class="nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap transition">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        <span>Cronogramas & Rotina</span>
+                    </button>
+                    <button data-nav="academico" class="nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap transition">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        <span id="nav-academico-label">Calendário, Faltas & Trabalhos</span>
+                        <span id="nav-urgent-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-red-100 text-red-700 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- Ações Direita: Bloquear & Alterar Senha -->
+                <div class="flex items-center gap-2 order-2 lg:order-3 ml-auto lg:ml-0">
+                    <button id="btn-lock-session" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span>Bloquear</span>
+                    </button>
+                    <button id="btn-open-change-pwd" title="Alterar Senha de Administrador" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+            <!-- ================================================================= -->
+            <!-- PÍLULA 1: VISÃO GERAL & GERENCIADOR POMODORO POR CICLOS           -->
+            <!-- ================================================================= -->
+            <section id="view-visao" class="app-view space-y-6">
+                
+                <!-- Cabeçalho Contextual -->
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Visão Geral</h1>
+                            <span id="active-context-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigoBrand-50 text-indigoBrand-700 border border-indigoBrand-200">
+                                📚 Semestre Rolando
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1" id="header-today-subtitle">Carregando data de hoje...</p>
+                    </div>
+
+                    <!-- Banner de Destaque Diferenciado quando estiver no Modo Férias -->
+                    <div id="ferias-welcome-pill" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2 text-xs text-amber-900 flex items-center gap-2">
+                        <span class="text-base">🌴</span>
+                        <span><strong>Modo Férias Ativo:</strong> Gerencie sua leitura semanal, idiomas, aperfeiçoamento pessoal e revisão de matérias sem pressão acadêmica.</span>
+                    </div>
+                </div>
+
+                <!-- 4 KPIs Superiores (Estilo Cartões Minimalistas) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-indigoBrand-50 text-indigoBrand-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">HORAS NA SEMANA</p>
+                            <p class="font-heading text-xl font-extrabold text-slate-900 mt-0.5" id="kpi-weekly-hours">0h00 / 0h00</p>
+                            <p class="text-xs text-slate-500 mt-0.5" id="kpi-weekly-hours-sub">0% da meta do ciclo</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PRECISÃO EM QUESTÕES</p>
+                            <p class="font-heading text-xl font-extrabold text-slate-900 mt-0.5" id="kpi-accuracy">—</p>
+                            <p class="text-xs text-slate-500 mt-0.5" id="kpi-accuracy-sub">Nenhuma questão hoje</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CHECK-INS BEM-ESTAR</p>
+                            <p class="font-heading text-xl font-extrabold text-slate-900 mt-0.5" id="kpi-checkins">0/7</p>
+                            <p class="text-xs text-slate-500 mt-0.5">dias registrados na semana</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400" id="kpi-fourth-title">PRAZOS CRÍTICOS</p>
+                            <p class="font-heading text-xl font-extrabold text-slate-900 mt-0.5" id="kpi-fourth-val">0</p>
+                            <p class="text-xs text-slate-500 mt-0.5" id="kpi-fourth-sub">nos próximos 7 dias</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BANNER ESCURO EM DESTAQUE (#141136): GERENCIADOR POMODORO POR CICLOS CONECTADO ÀS MATÉRIAS -->
+                <div class="bg-[#141136] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-indigo-950">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- Esquerda: Anel de Progresso Circular & Controles -->
+                        <div class="lg:col-span-4 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10 pb-6 lg:pb-0 lg:pr-6">
+                            <div class="relative w-48 h-48 flex items-center justify-center">
+                                <svg class="w-48 h-48" viewBox="0 0 180 180">
+                                    <circle cx="90" cy="90" r="78" stroke="rgba(255,255,255,0.12)" stroke-width="10" fill="transparent" />
+                                    <circle id="pomo-progress-ring" class="progress-ring-circle" cx="90" cy="90" r="78" stroke="#6366F1" stroke-width="10" stroke-linecap="round" fill="transparent"
+                                        stroke-dasharray="490.08" stroke-dashoffset="0" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span id="pomo-phase-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 mb-1">
+                                        FOCO
+                                    </span>
+                                    <div id="pomo-time-display" class="font-heading text-4xl font-extrabold tracking-tight">25:00</div>
+                                    <span id="pomo-cycle-indicator" class="text-xs text-slate-300 mt-1 font-medium">Ciclo 1 de 4</span>
+                                </div>
+                            </div>
+
+                            <!-- Botões Principais do Timer -->
+                            <div class="flex items-center gap-2.5 mt-4">
+                                <button id="btn-pomo-toggle" class="px-6 py-2.5 rounded-xl bg-white text-[#141136] hover:bg-indigo-50 font-bold text-sm shadow-md transition flex items-center gap-2">
+                                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                    <span id="btn-pomo-toggle-text">Iniciar</span>
+                                </button>
+                                <button id="btn-pomo-reset" title="Resetar Ciclo Atual" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                </button>
+                                <button id="btn-pomo-skip" title="Pular para próxima etapa (Foco / Pausa)" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-3" id="pomo-completed-today-label">0 ciclos completos nesta sessão</p>
+                        </div>
+
+                        <!-- Direita: Seleção de Matéria/Frente + Assunto da Semana + Configurações de Ciclos -->
+                        <div class="lg:col-span-8 space-y-5">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-300">TAREFA DO MOMENTO • POMODORO CONECTADO</span>
+                                    <span class="text-xs text-emerald-300 flex items-center gap-1">
+                                        <i data-lucide="zap" class="w-3.5 h-3.5"></i> Soma automática na meta semanal da matéria
+                                    </span>
+                                </div>
+                                <h2 id="pomo-selected-title" class="font-heading text-2xl font-extrabold text-white mt-1">Selecione uma matéria ou frente abaixo</h2>
+                                <p class="text-xs text-slate-300 mt-1" id="pomo-helper-desc">Ao terminar o tempo de foco, o alarme toca, os minutos são creditados na matéria e inicia a pausa.</p>
+                            </div>
+
+                            <!-- Pílulas Rápidas das Matérias/Frentes do Modo Atual -->
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">1. Escolha a Matéria / Frente do Ciclo:</label>
+                                <div id="pomo-subjects-pills" class="flex flex-wrap gap-2">
+                                    <!-- Renderizado via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Seletor de Assunto da Semana vinculado à Matéria escolhida -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-200 mb-1.5">2. Assunto / Tópico da Semana</label>
+                                    <select id="pomo-topic-select" class="w-full bg-[#1E1A4D] border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                                        <option value="">Estudo geral da matéria</option>
+                                    </select>
+                                </div>
+
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Alarme Sonoro</span>
+                                        <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+                                            <input type="checkbox" id="pomo-sound-enabled" checked class="rounded text-indigo-500">
+                                            <span>Ativado</span>
+                                        </label>
+                                    </div>
+                                    <button type="button" id="btn-pomo-test-sound" class="mt-2 w-full py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                        <span>Testar alarme</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Configuração Livre dos Tempos e Ciclos -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                                    <label class="block text-[10px] font-bold uppercase text-slate-400">Foco (min)</label>
+                                    <input type="number" id="pomo-cfg-focus" value="25" min="1" max="180" class="w-full mt-1 bg-[#1E1A4D] border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                                    <label class="block text-[10px] font-bold uppercase text-slate-400">Pausa Curta (min)</label>
+                                    <input type="number" id="pomo-cfg-short" value="5" min="1" max="60" class="w-full mt-1 bg-[#1E1A4D] border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                                    <label class="block text-[10px] font-bold uppercase text-slate-400">Pausa Longa (min)</label>
+                                    <input type="number" id="pomo-cfg-long" value="15" min="1" max="60" class="w-full mt-1 bg-[#1E1A4D] border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-2.5">
+                                    <label class="block text-[10px] font-bold uppercase text-slate-400">Ciclos p/ Pausa Longa</label>
+                                    <input type="number" id="pomo-cfg-cycles" value="4" min="1" max="10" class="w-full mt-1 bg-[#1E1A4D] border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Inferior da Visão Geral: Resumo do Ciclo de Estudos + Blocos de Hoje & Meta 80% -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Coluna Esquerda (7 cols): Progresso Rápido das Matérias / Frentes da Semana -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-heading text-base font-extrabold text-slate-900" id="overview-cycle-title">Progresso do Ciclo Semanal</h3>
+                                <p class="text-xs text-slate-500">Distribuição de horas cumpridas vs. meta semanal por peso</p>
+                            </div>
+                            <button onclick="switchView('ciclo')" class="text-xs font-bold text-indigoBrand-600 hover:text-indigoBrand-700 flex items-center gap-1">
+                                <span>Gerenciar Ciclo</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div id="overview-subjects-bars" class="space-y-3">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita (5 cols): Blocos de Hoje + Meta Semanal 80% -->
+                    <div class="lg:col-span-5 space-y-6">
+                        
+                        <!-- Meta Semanal de 80% com Recompensa -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                                    <h3 class="font-heading text-base font-extrabold text-slate-900">Meta Semanal (80%)</h3>
+                                </div>
+                                <span id="overview-week-pct" class="font-heading text-lg font-extrabold text-indigoBrand-600">0%</span>
+                            </div>
+
+                            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden relative">
+                                <div id="overview-week-bar" class="h-full bg-indigoBrand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                <div class="absolute top-0 bottom-0 left-[80%] w-0.5 bg-amber-500" title="Meta de 80%"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs text-slate-500">
+                                <span id="overview-week-counts">0 de 0 blocos concluídos</span>
+                                <span id="overview-reward-unlocked-pill" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">🎉 Recompensa Liberada!</span>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Minha Recompensa ao Bater 80%</label>
+                                <input type="text" id="input-weekly-reward" placeholder="Ex: Pedir comida favorita no domingo..." 
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigoBrand-600">
+                            </div>
+                        </div>
+
+                        <!-- Blocos Agendados para Hoje -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-heading text-base font-extrabold text-slate-900">Blocos de Hoje</h3>
+                                <button onclick="switchView('cronogramas')" class="px-3 py-1.5 rounded-xl bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white text-xs font-semibold flex items-center gap-1 transition">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>Adicionar bloco</span>
+                                </button>
+                            </div>
+                            <div id="overview-today-blocks" class="space-y-2">
+                                <!-- Renderizado via JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- PÍLULA 2: PLANEJADOR SEMANAL & CICLO DE MATÉRIAS / FÉRIAS         -->
+            <!-- ================================================================= -->
+            <section id="view-ciclo" class="app-view hidden space-y-6">
+                
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900" id="ciclo-page-title">Ciclo de Estudos & Metas Semanais</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1" id="ciclo-page-subtitle">Defina o peso de cada matéria, sua meta de horas na semana e os assuntos/tópicos que precisam ser vencidos.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-reset-cycle-hours" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reiniciar Semana (Zerar Horas)</span>
+                        </button>
+                        <button id="btn-open-new-subject" class="px-4 py-2 rounded-xl bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span id="btn-new-subject-label">Nova Matéria no Ciclo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resumo Geral & Distribuição Visual por Peso -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Carga Horária Planejada na Semana</span>
+                            <p class="font-heading text-2xl font-extrabold text-slate-900 mt-0.5" id="cycle-summary-planned">0h00</p>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Horas Cumpridas na Semana</span>
+                            <p class="font-heading text-2xl font-extrabold text-emerald-600 mt-0.5" id="cycle-summary-done">0h00 (0%)</p>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Assuntos / Tópicos Concluídos</span>
+                            <p class="font-heading text-2xl font-extrabold text-indigoBrand-600 mt-0.5" id="cycle-summary-topics">0 / 0</p>
+                        </div>
+                    </div>
+
+                    <!-- Barra Segmentada de Distribuição Proporcional por Peso -->
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-bold text-slate-700">Distribuição Visual da Semana por Peso & Horas</span>
+                            <span class="text-slate-400">Proporção calculada automaticamente</span>
+                        </div>
+                        <div id="cycle-weight-distribution-bar" class="w-full h-4 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
+                            <!-- Segmentos coloridos via JS -->
+                        </div>
+                        <div id="cycle-weight-legend" class="flex flex-wrap gap-3 mt-2.5 text-xs text-slate-600">
+                            <!-- Legenda via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Cards das Matérias / Frentes da Semana -->
+                <div id="cycle-subjects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Cards renderizados via JS -->
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- PÍLULA 3: CRONOGRAMAS & ROTINA DIÁRIA (SEGUNDA A DOMINGO)         -->
+            <!-- ================================================================= -->
+            <section id="view-cronogramas" class="app-view hidden space-y-5">
+                
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Cronogramas & Rotina</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="crono-subtitle">Organize seus blocos horários de Segunda a Domingo.</p>
+                    </div>
+
+                    <!-- Sub-seletor (visível no modo Semestre: Semana de Aula vs Fim de Semana) -->
+                    <div id="semestre-submode-switcher" class="flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+                        <button data-submode="aula" class="submode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigoBrand-50 text-indigoBrand-700 transition">
+                            Semana de Aula
+                        </button>
+                        <button data-submode="fimdesemana" class="submode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Fim de Semana
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de Dias da Semana (Segunda a Domingo) -->
+                <div class="bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-7 gap-1.5">
+                    <!-- Renderizado via JS -->
+                    <div id="crono-days-bar" class="col-span-7 grid grid-cols-2 sm:grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- Grid Principal: Esquerda (Grade Horária do Dia) | Direita (Questões do Dia + Check-in Bem-Estar) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Grade do Dia (7 cols) -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div>
+                                <h2 class="font-heading text-lg font-extrabold text-slate-900" id="crono-selected-day-title">Segunda-feira</h2>
+                                <p class="text-xs text-slate-500" id="crono-selected-day-desc">Blocos de horário e tarefas do momento</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="btn-replicate-day" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold flex items-center gap-1.5 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Replicar dia</span>
+                                </button>
+                                <button id="btn-add-schedule-block" class="px-3.5 py-2 rounded-xl bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Adicionar bloco</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="crono-day-blocks-list" class="space-y-3 min-h-[300px]">
+                            <!-- Blocos renderizados via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita (5 cols): Desempenho em Questões + Check-in Bem-Estar -->
+                    <div class="lg:col-span-5 space-y-5">
+                        
+                        <!-- Registro de Questões & Método de Estudo do Dia -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-indigoBrand-50 text-indigoBrand-600 flex items-center justify-center">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-heading text-sm font-extrabold text-slate-900">Desempenho & Questões</h3>
+                                        <p class="text-[11px] text-slate-500">Registro diário de acertos e método</p>
+                                    </div>
+                                </div>
+                                <span id="crono-day-accuracy-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-600">
+                                    0% Acerto
+                                </span>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Método de Estudo Utilizado</label>
+                                <select id="day-metric-method" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800">
+                                    <option value="Resolução de Questões">Resolução de Questões</option>
+                                    <option value="Flashcards / Active Recall (Anki)">Flashcards / Active Recall (Anki)</option>
+                                    <option value="Resumo / Mapa Mental">Resumo / Mapa Mental</option>
+                                    <option value="Leitura Ativa / Livro">Leitura Ativa / Livro</option>
+                                    <option value="Videoaula / Prática">Videoaula / Prática</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                    <label class="block text-[11px] font-bold text-slate-600">Questões Feitas</label>
+                                    <div class="flex items-center gap-1.5 mt-1.5">
+                                        <button type="button" onclick="stepDayQuestions('total', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-600 hover:bg-slate-100">-</button>
+                                        <input type="number" id="day-metric-q-total" min="0" value="0" class="w-full text-center font-bold text-sm bg-white border border-slate-300 rounded-lg py-1">
+                                        <button type="button" onclick="stepDayQuestions('total', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-600 hover:bg-slate-100">+</button>
+                                    </div>
+                                </div>
+                                <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                                    <label class="block text-[11px] font-bold text-emerald-800">Acertos</label>
+                                    <div class="flex items-center gap-1.5 mt-1.5">
+                                        <button type="button" onclick="stepDayQuestions('correct', -1)" class="w-7 h-7 rounded-lg bg-white border border-emerald-300 font-bold text-emerald-700 hover:bg-emerald-50">-</button>
+                                        <input type="number" id="day-metric-q-correct" min="0" value="0" class="w-full text-center font-bold text-sm text-emerald-900 bg-white border border-emerald-300 rounded-lg py-1">
+                                        <button type="button" onclick="stepDayQuestions('correct', 1)" class="w-7 h-7 rounded-lg bg-white border border-emerald-300 font-bold text-emerald-700 hover:bg-emerald-50">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Check-in Diário de Bem-Estar -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading text-sm font-extrabold text-slate-900">Check-in de Bem-Estar</h3>
+                                    <p class="text-[11px] text-slate-500">Monitoramento diário de energia e saúde</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Qualidade do Sono</label>
+                                    <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                                        <button type="button" data-sleep="boa" class="checkin-sleep-btn py-1.5 rounded-lg text-xs font-semibold transition">Boa</button>
+                                        <button type="button" data-sleep="regular" class="checkin-sleep-btn py-1.5 rounded-lg text-xs font-semibold transition">Regular</button>
+                                        <button type="button" data-sleep="ruim" class="checkin-sleep-btn py-1.5 rounded-lg text-xs font-semibold transition">Ruim</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Academia Hoje</label>
+                                    <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                                        <button type="button" data-gym="true" class="checkin-gym-btn py-1.5 rounded-lg text-xs font-semibold transition">Sim 💪</button>
+                                        <button type="button" data-gym="false" class="checkin-gym-btn py-1.5 rounded-lg text-xs font-semibold transition">Não</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-600">Produtividade (1 a 5)</span>
+                                    <span id="checkin-prod-label" class="font-bold text-indigoBrand-600">—</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-1.5">
+                                    <button type="button" data-prod="1" class="checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">1</button>
+                                    <button type="button" data-prod="2" class="checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">2</button>
+                                    <button type="button" data-prod="3" class="checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">3</button>
+                                    <button type="button" data-prod="4" class="checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">4</button>
+                                    <button type="button" data-prod="5" class="checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">5</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-slate-600">Nível de Ansiedade (1 = Calmo, 5 = Alta)</span>
+                                    <span id="checkin-anx-label" class="font-bold text-slate-600">—</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-1.5">
+                                    <button type="button" data-anx="1" class="checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">1</button>
+                                    <button type="button" data-anx="2" class="checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">2</button>
+                                    <button type="button" data-anx="3" class="checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">3</button>
+                                    <button type="button" data-anx="4" class="checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">4</button>
+                                    <button type="button" data-anx="5" class="checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-xs font-bold">5</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- PÍLULA 4: CALENDÁRIO, FALTAS, TRABALHOS, RESUMOS & URGÊNCIA       -->
+            <!-- ================================================================= -->
+            <section id="view-academico" class="app-view hidden space-y-6">
+                
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Calendário, Faltas & Trabalhos</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Controle mensal de eventos, faltas por matéria, trabalhos (valor e grupo), resumos e radar de urgência.</p>
+                    </div>
+                    <button id="btn-open-new-deadline" class="px-4 py-2.5 rounded-xl bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>Novo Trabalho / Prova / Evento</span>
+                    </button>
+                </div>
+
+                <!-- BLOCO SUPERIOR: CALENDÁRIO MENSAL INTERATIVO + RADAR DE TRABALHOS/PROVAS -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Calendário Mensal Visual (5 cols) -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-heading text-base font-extrabold text-slate-900" id="calendar-month-year">Dezembro 2026</h2>
+                            <div class="flex items-center gap-1">
+                                <button id="btn-cal-prev" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                                <button id="btn-cal-today" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Hoje</button>
+                                <button id="btn-cal-next" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Cabeçalho dias da semana -->
+                        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+                            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                        </div>
+
+                        <!-- Grade de dias do mês -->
+                        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1">
+                            <!-- Renderizado via JS -->
+                        </div>
+
+                        <!-- Legenda + Detalhe do dia clicado -->
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigoBrand-600"></span> Prova / Trabalho</span>
+                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Falta Registrada</span>
+                            </div>
+                            <div id="calendar-selected-day-events" class="bg-slate-50 rounded-xl p-3 text-xs text-slate-600">
+                                Clique em um dia do calendário para ver detalhes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Radar de Trabalhos, Provas & Prazos com Escala de Urgência (7 cols) -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="font-heading text-base font-extrabold text-slate-900">Radar de Trabalhos, Provas & Prazos</h2>
+                                <p class="text-xs text-slate-500">Valor em pontos, modalidade (grupo/individual), checklist de resumo/questões e urgência</p>
+                            </div>
+                            <select id="filter-deadlines-status" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700">
+                                <option value="pendentes">Pendentes / Em andamento</option>
+                                <option value="todos">Todos os registros</option>
+                                <option value="concluidos">Concluídos</option>
+                            </select>
+                        </div>
+
+                        <div id="radar-deadlines-list" class="space-y-3">
+                            <!-- Cards de Trabalhos / Provas via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOCO INFERIOR: CONTROLE DE FALTAS POR MATÉRIA + BANCO DE RESUMOS & QUESTÕES -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Controle de Faltas por Matéria (6 cols) -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-heading text-base font-extrabold text-slate-900">Controle de Faltas por Matéria</h2>
+                                <p class="text-xs text-slate-500">Acompanhe o limite permitido de faltas e registre datas de ausência</p>
+                            </div>
+                            <button id="btn-open-add-attendance" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1 transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Matéria / Limite</span>
+                            </button>
+                        </div>
+
+                        <div id="attendance-list" class="space-y-3">
+                            <!-- Cards de Faltas via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Banco Rápido de Resumos & Questões por Assunto (6 cols) -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-heading text-base font-extrabold text-slate-900">Organizador de Resumos & Questões</h2>
+                                <p class="text-xs text-slate-500">Controle por assunto: resumo pronto, link/anotação e bateria de questões</p>
+                            </div>
+                            <button id="btn-open-add-summary" class="px-3 py-1.5 rounded-xl bg-indigoBrand-50 hover:bg-indigoBrand-100 text-indigoBrand-700 border border-indigoBrand-200 text-xs font-bold flex items-center gap-1 transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Novo Assunto</span>
+                            </button>
+                        </div>
+
+                        <div id="summaries-bank-list" class="space-y-3">
+                            <!-- Cards de Resumos & Questões via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RODAPÉ DISCRETO COM BACKUP -->
+        <footer class="bg-white border-t border-slate-200/80 mt-10">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Dados salvos automaticamente neste dispositivo</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="btn-export-json" class="hover:text-indigoBrand-600 font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Exportar backup (.json)</span>
+                    </button>
+                    <label class="hover:text-indigoBrand-600 font-semibold flex items-center gap-1.5 cursor-pointer transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Importar backup (.json)</span>
+                        <input type="file" id="input-import-json" accept=".json" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAIS INTERATIVOS                                                    -->
+    <!-- ===================================================================== -->
+
+    <!-- Modal: Criar / Editar Matéria ou Frente do Ciclo Semanal -->
+    <div id="modal-subject" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-subject-title" class="font-heading text-lg font-extrabold text-slate-900">Nova Matéria no Ciclo</h3>
+                <button onclick="closeModal('modal-subject')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-subject" class="space-y-3.5">
+                <input type="hidden" id="subj-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nome da Matéria / Frente</label>
+                    <input type="text" id="subj-name" required placeholder="Ex: Bioquímica, Leitura (Livro), Inglês, Oratória..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Categoria</label>
+                        <select id="subj-category" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                            <!-- Populado conforme modo Semestre ou Férias -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Peso / Prioridade (1 a 5)</label>
+                        <select id="subj-weight" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                            <option value="5">Peso 5 — Máxima</option>
+                            <option value="4">Peso 4 — Alta</option>
+                            <option value="3" selected>Peso 3 — Média</option>
+                            <option value="2">Peso 2 — Moderada</option>
+                            <option value="1">Peso 1 — Leve</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Meta Semanal (Horas)</label>
+                        <input type="number" id="subj-target-hours" step="0.5" min="0.5" max="60" value="4" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Horas já Cumpridas</label>
+                        <input type="number" id="subj-done-hours" step="0.25" min="0" max="60" value="0" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-subject')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigoBrand-600 text-white text-xs font-semibold hover:bg-indigoBrand-700">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Conclusão Rápida de Ciclo Pomodoro -->
+    <div id="modal-pomo-finish" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="party-popper" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="font-heading text-xl font-extrabold text-slate-900">Ciclo de Foco Concluído!</h3>
+                <p id="pomo-finish-summary" class="text-xs sm:text-sm text-slate-600 mt-1">Os minutos foram somados automaticamente na matéria.</p>
+            </div>
+            <div id="pomo-finish-topic-box" class="hidden bg-indigoBrand-50 border border-indigoBrand-200 rounded-xl p-3 text-left">
+                <label class="flex items-center gap-2.5 cursor-pointer text-xs font-bold text-indigoBrand-900">
+                    <input type="checkbox" id="chk-pomo-complete-topic" checked class="rounded text-indigoBrand-600 w-4 h-4">
+                    <span id="lbl-pomo-complete-topic">Marcar assunto como concluído na semana</span>
+                </label>
+            </div>
+            <button id="btn-pomo-finish-confirm" class="w-full py-3 rounded-xl bg-indigoBrand-600 hover:bg-indigoBrand-700 text-white text-sm font-bold shadow-sm">
+                Continuar para Pausa
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar / Editar Bloco de Horário no Cronograma -->
+    <div id="modal-schedule-block" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-sched-title" class="font-heading text-lg font-extrabold text-slate-900">Adicionar Bloco</h3>
+                <button onclick="closeModal('modal-schedule-block')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-schedule-block" class="space-y-3.5">
+                <input type="hidden" id="sched-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Início</label>
+                        <input type="time" id="sched-start" value="08:00" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Término</label>
+                        <input type="time" id="sched-end" value="09:30" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Categoria</label>
+                        <select id="sched-category" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <option value="estudo">Estudo / Revisão</option>
+                            <option value="casa">Tarefas de Casa</option>
+                            <option value="ferias_dev">Leitura / Idiomas / Férias</option>
+                            <option value="projetos">Projetos & Lazer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Foco / Subcategoria</label>
+                        <input type="text" id="sched-subcat" placeholder="Ex: Prova, Limpar casa..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Descrição da Atividade</label>
+                    <input type="text" id="sched-title" required placeholder="Ex: Bioquímica — Revisão geral e 15 questões" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-schedule-block')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigoBrand-600 text-white text-xs font-semibold">Salvar Bloco</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Novo Trabalho / Prova / Evento Acadêmico -->
+    <div id="modal-deadline" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-heading text-lg font-extrabold text-slate-900">Novo Trabalho, Prova ou Evento</h3>
+                <button onclick="closeModal('modal-deadline')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-deadline" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Título</label>
+                    <input type="text" id="dl-title" required placeholder="Ex: Seminário de Metabolismo, Prova P1..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Matéria</label>
+                        <input type="text" id="dl-subject" required placeholder="Ex: Bioquímica" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tipo</label>
+                        <select id="dl-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <option value="Prova">Prova</option>
+                            <option value="Trabalho">Trabalho</option>
+                            <option value="Seminário">Seminário / Apresentação</option>
+                            <option value="Resumo / Lista">Resumo / Lista</option>
+                            <option value="Compromisso">Compromisso</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Data Entrega</label>
+                        <input type="date" id="dl-date" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Valor (Pontos)</label>
+                        <input type="text" id="dl-points" placeholder="Ex: 3,0 pts" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Modalidade</label>
+                        <select id="dl-group-mode" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <option value="Individual">Individual</option>
+                            <option value="Em Grupo">Em Grupo</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="dl-group-members-box" class="hidden">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Integrantes do Grupo</label>
+                    <input type="text" id="dl-group-members" placeholder="Ex: Ana, Lucas, Mariana..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-deadline')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigoBrand-600 text-white text-xs font-semibold">Salvar no Radar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Matéria no Controle de Faltas -->
+    <div id="modal-attendance" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-heading text-lg font-extrabold text-slate-900">Controle de Faltas — Matéria</h3>
+                <button onclick="closeModal('modal-attendance')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-attendance" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nome da Disciplina</label>
+                    <input type="text" id="att-subject" required placeholder="Ex: Morfofuncional II" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Limite Máximo de Faltas</label>
+                        <input type="number" id="att-max" min="1" max="100" value="15" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Faltas já utilizadas</label>
+                        <input type="number" id="att-used" min="0" max="100" value="0" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-attendance')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Salvar Disciplina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Novo Assunto no Banco de Resumos & Questões -->
+    <div id="modal-summary" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-heading text-lg font-extrabold text-slate-900">Novo Assunto (Resumo & Questões)</h3>
+                <button onclick="closeModal('modal-summary')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-summary" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Matéria</label>
+                    <input type="text" id="sum-subject" required placeholder="Ex: Bioquímica" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Assunto / Tema</label>
+                    <input type="text" id="sum-topic" required placeholder="Ex: Glicólise e Ciclo de Krebs" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Anotação / Link do Resumo (Notion, Drive, Caderno)</label>
+                    <input type="text" id="sum-note" placeholder="Ex: Caderno pág. 12 ou link do resumo..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-summary')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigoBrand-600 text-white text-xs font-semibold">Adicionar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Alterar Senha de Administrador -->
+    <div id="modal-change-pwd" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-heading text-base font-extrabold text-slate-900">Alterar Senha de Administrador</h3>
+                <button onclick="closeModal('modal-change-pwd')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-change-pwd" class="space-y-3">
+                <input type="password" id="change-pwd-new" required minlength="4" placeholder="Nova senha (mín. 4 caracteres)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigoBrand-600 text-white text-xs font-bold">Atualizar Senha</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Resetar Dados Locais (Esqueci minha senha) -->
+    <div id="modal-reset-confirm" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+            <h3 class="font-heading text-lg font-extrabold text-red-600">Resetar Aplicativo?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Como os dados são protegidos localmente, redefinir a senha apagará os registros salvos neste navegador (faça backup antes se tiver exportado). Deseja continuar?
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('modal-reset-confirm')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+                <button id="btn-confirm-hard-reset" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Apagar e Criar Nova Senha</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA COMPLETA DA APLICAÇÃO (100% AUTOCONTIDA)                       -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'life_study_os_v3_data';
+
+        const DAYS = [
+            { key: 'seg', short: 'Seg', full: 'Segunda-feira' },
+            { key: 'ter', short: 'Ter', full: 'Terça-feira' },
+            { key: 'qua', short: 'Qua', full: 'Quarta-feira' },
+            { key: 'qui', short: 'Qui', full: 'Quinta-feira' },
+            { key: 'sex', short: 'Sex', full: 'Sexta-feira' },
+            { key: 'sab', short: 'Sáb', full: 'Sábado' },
+            { key: 'dom', short: 'Dom', full: 'Domingo' }
+        ];
+
+        const CYCLE_COLORS = [
+            '#4F46E5', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6', '#06B6D4', '#F97316'
+        ];
+
+        function createEmptyWeek() {
+            const w = {};
+            DAYS.forEach(d => w[d.key] = []);
+            return w;
+        }
+
+        function createEmptyCheckins() {
+            const c = {};
+            DAYS.forEach(d => {
+                c[d.key] = {
+                    method: 'Resolução de Questões',
+                    qTotal: 0,
+                    qCorrect: 0,
+                    sleep: null,
+                    gym: null,
+                    prod: null,
+                    anx: null
+                };
+            });
+            return c;
+        }
+
+        // Estado Inicial Rico (já demonstra Semestre Rolando e Férias de forma prática)
+        function getDefaultState() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const in5Days = new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0];
+            const in18Days = new Date(Date.now() + 18 * 86400000).toISOString().split('T')[0];
+
+            return {
+                password: null,
+                globalMode: 'semestre', // 'semestre' | 'ferias'
+                semestreSubmode: 'aula', // 'aula' | 'fimdesemana'
+                activeDay: 'seg',
+                activeView: 'visao',
+                selectedPomoSubjectId: 'sub-sem-1',
+                selectedPomoTopicId: '',
+
+                // MODO 1: SEMESTRE ROLANDO
+                semestre: {
+                    weeklyReward: 'Pedir meu lanche favorito no domingo 🍔',
+                    subjects: [
+                        {
+                            id: 'sub-sem-1',
+                            name: 'Bioquímica',
+                            category: 'Disciplina Regular',
+                            weight: 5,
+                            targetHours: 6,
+                            doneHours: 1.5,
+                            topics: [
+                                { id: 't-1', title: 'Ciclo de Krebs e Cadeia Respiratória', done: true },
+                                { id: 't-2', title: 'Regulação Alostérica de Enzimas', done: false },
+                                { id: 't-3', title: 'Metabolismo de Lipídios', done: false }
+                            ]
+                        },
+                        {
+                            id: 'sub-sem-2',
+                            name: 'Morfofuncional',
+                            category: 'Morfofuncional / Prática',
+                            weight: 4,
+                            targetHours: 5,
+                            doneHours: 1.0,
+                            topics: [
+                                { id: 't-4', title: 'Histologia do Sistema Digestório', done: false },
+                                { id: 't-5', title: 'Anatomia Vascular Abdominal', done: false }
+                            ]
+                        },
+                        {
+                            id: 'sub-sem-3',
+                            name: 'Fisiologia Humana',
+                            category: 'Disciplina Regular',
+                            weight: 4,
+                            targetHours: 4.5,
+                            doneHours: 0,
+                            topics: [
+                                { id: 't-6', title: 'Potencial de Ação e Sinapses', done: false }
+                            ]
+                        }
+                    ],
+                    schedules: {
+                        aula: {
+                            ...createEmptyWeek(),
+                            seg: [
+                                { id: 'b-1', start: '08:00', end: '09:30', category: 'estudo', subcat: 'Prova', title: 'Bioquímica — Revisão e 20 questões', completed: false },
+                                { id: 'b-2', start: '10:00', end: '11:00', category: 'casa', subcat: 'Casa', title: 'Organizar mesa e lavar louça', completed: false }
+                            ]
+                        },
+                        fimdesemana: createEmptyWeek()
+                    },
+                    checkins: createEmptyCheckins()
+                },
+
+                // MODO 2: FÉRIAS (Gerenciamento diferenciado: Leitura, Língua Estrangeira, Aperfeiçoamento, Adiantar Matérias)
+                ferias: {
+                    weeklyReward: 'Dia livre de séries + café especial ☕',
+                    subjects: [
+                        {
+                            id: 'sub-fer-1',
+                            name: 'Leitura Semanal (Livro Atual)',
+                            category: 'Leitura',
+                            weight: 3,
+                            targetHours: 3.5,
+                            doneHours: 1.0,
+                            topics: [
+                                { id: 'tf-1', title: 'Ler Capítulos 1 a 3 (Meta 60 páginas)', done: true },
+                                { id: 'tf-2', title: 'Ler Capítulos 4 e 5 + fichamento', done: false }
+                            ]
+                        },
+                        {
+                            id: 'sub-fer-2',
+                            name: 'Inglês (Língua Estrangeira)',
+                            category: 'Língua Estrangeira',
+                            weight: 4,
+                            targetHours: 4,
+                            doneHours: 0.5,
+                            topics: [
+                                { id: 'tf-3', title: 'Listening ativo 30 min + Shadowing', done: false },
+                                { id: 'tf-4', title: 'Revisar Phrasal Verbs e vocabulário médico', done: false }
+                            ]
+                        },
+                        {
+                            id: 'sub-fer-3',
+                            name: 'Curso de Oratória & Comunicação',
+                            category: 'Aperfeiçoamento Pessoal',
+                            weight: 4,
+                            targetHours: 3,
+                            doneHours: 0,
+                            topics: [
+                                { id: 'tf-5', title: 'Aula 1: Estruturação de fala e dicção', done: false },
+                                { id: 'tf-6', title: 'Gravar apresentação treino de 3 minutos', done: false }
+                            ]
+                        },
+                        {
+                            id: 'sub-fer-4',
+                            name: 'Bioquímica (Rever / Adiantar)',
+                            category: 'Rever / Adiantar Matéria',
+                            weight: 5,
+                            targetHours: 5,
+                            doneHours: 1.5,
+                            topics: [
+                                { id: 'tf-7', title: 'Reforçar bases de pH, tampões e aminoácidos', done: true },
+                                { id: 'tf-8', title: 'Adiantar vias metabólicas do próximo semestre', done: false }
+                            ]
+                        }
+                    ],
+                    schedules: {
+                        ferias: {
+                            ...createEmptyWeek(),
+                            seg: [
+                                { id: 'bf-1', start: '09:00', end: '10:30', category: 'estudo', subcat: 'Adiantar Matéria', title: 'Bioquímica — Revisão das bases', completed: false },
+                                { id: 'bf-2', start: '11:00', end: '12:00', category: 'ferias_dev', subcat: 'Oratória', title: 'Curso de Oratória — Módulo 1', completed: false },
+                                { id: 'bf-3', start: '16:00', end: '16:45', category: 'ferias_dev', subcat: 'Leitura', title: 'Leitura diária (20 páginas)', completed: false }
+                            ]
+                        }
+                    },
+                    checkins: createEmptyCheckins()
+                },
+
+                // ACADÊMICO & CALENDÁRIO (Faltas, Trabalhos/Provas, Banco de Resumos)
+                deadlines: [
+                    {
+                        id: 'dl-1',
+                        title: 'Prova de Bioquímica — Metabolismo',
+                        subject: 'Bioquímica',
+                        type: 'Prova',
+                        date: in5Days,
+                        points: '4,0 pts',
+                        groupMode: 'Individual',
+                        groupMembers: '',
+                        stepSummary: true,
+                        stepQuestions: false,
+                        completed: false
+                    },
+                    {
+                        id: 'dl-2',
+                        title: 'Seminário Integrado Morfofuncional',
+                        subject: 'Morfofuncional',
+                        type: 'Seminário',
+                        date: in18Days,
+                        points: '3,0 pts',
+                        groupMode: 'Em Grupo',
+                        groupMembers: 'Lucas, Mariana, Pedro',
+                        stepSummary: false,
+                        stepQuestions: false,
+                        completed: false
+                    }
+                ],
+                attendance: [
+                    { id: 'att-1', subject: 'Bioquímica', max: 15, used: 2, logs: [] },
+                    { id: 'att-2', subject: 'Morfofuncional', max: 12, used: 1, logs: [] }
+                ],
+                summariesBank: [
+                    { id: 'sum-1', subject: 'Bioquímica', topic: 'Glicólise e Ciclo de Krebs', note: 'Resumo esquematizado no caderno', summaryDone: true, qTotal: 25, qCorrect: 20 }
+                ]
+            };
+        }
+
+        let state = loadState();
+        let calendarCursor = new Date();
+        let selectedCalendarDate = new Date().toISOString().split('T')[0];
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return { ...getDefaultState(), ...parsed };
+                }
+            } catch (e) {
+                console.error('Erro ao ler localStorage:', e);
+            }
+            return getDefaultState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Erro ao salvar localStorage:', e);
+            }
+        }
+
+        function getActiveContextData() {
+            return state[state.globalMode];
+        }
+
+        function getActiveScheduleMap() {
+            const ctx = getActiveContextData();
+            if (state.globalMode === 'ferias') {
+                return ctx.schedules.ferias;
+            }
+            return ctx.schedules[state.semestreSubmode];
+        }
+
+        // =====================================================================
+        // UTILITÁRIOS VISUAIS & ÁUDIO (WEB AUDIO API)
+        // =====================================================================
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : (type === 'warn' ? 'bg-amber-600' : 'bg-slate-900');
+            el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+            el.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            lucide.createIcons();
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function playChimeAlarm() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.5);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.16);
+                    osc.stop(ctx.currentTime + i * 0.16 + 0.55);
+                });
+            } catch (e) {
+                console.warn('AudioContext não disponível:', e);
+            }
+        }
+
+        function formatHours(hoursFloat) {
+            const totalMins = Math.round((hoursFloat || 0) * 60);
+            const h = Math.floor(totalMins / 60);
+            const m = totalMins % 60;
+            return `${h}h${m.toString().padStart(2, '0')}`;
+        }
+
+        window.togglePwdVisibility = function(inputId) {
+            const inp = document.getElementById(inputId);
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // AUTENTICAÇÃO & SENHA DE ADMINISTRADOR
+        // =====================================================================
+        function initAuth() {
+            const setupForm = document.getElementById('form-setup-password');
+            const loginForm = document.getElementById('form-login-password');
+
+            if (!state.password) {
+                setupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            } else {
+                setupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('form-setup-password').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const p1 = document.getElementById('setup-pwd-1').value;
+            const p2 = document.getElementById('setup-pwd-2').value;
+            const err = document.getElementById('setup-pwd-error');
+
+            if (p1.length < 4) {
+                err.textContent = 'A senha deve ter pelo menos 4 caracteres.';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (p1 !== p2) {
+                err.textContent = 'As senhas não coincidem.';
+                err.classList.remove('hidden');
+                return;
+            }
+
+            state.password = p1;
+            saveState();
+            enterApp('Senha criada. Bem-vindo ao seu painel!');
+        });
+
+        document.getElementById('form-login-password').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('login-pwd-input').value;
+            const err = document.getElementById('login-pwd-error');
+
+            if (entered === state.password) {
+                document.getElementById('login-pwd-input').value = '';
+                err.classList.add('hidden');
+                enterApp('Painel desbloqueado com sucesso!');
+            } else {
+                err.textContent = 'Senha incorreta. Tente novamente.';
+                err.classList.remove('hidden');
+            }
+        });
+
+        function enterApp(welcomeMsg) {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            const todayMap = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+            state.activeDay = todayMap[new Date().getDay()] || 'seg';
+            renderAll();
+            showToast(welcomeMsg);
+        }
+
+        document.getElementById('btn-lock-session').addEventListener('click', () => {
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            initAuth();
+        });
+
+        document.getElementById('btn-open-change-pwd').addEventListener('click', () => openModal('modal-change-pwd'));
+        document.getElementById('form-change-pwd').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const np = document.getElementById('change-pwd-new').value;
+            if (np.length >= 4) {
+                state.password = np;
+                saveState();
+                document.getElementById('change-pwd-new').value = '';
+                closeModal('modal-change-pwd');
+                showToast('Senha de administrador alterada!');
+            }
+        });
+
+        document.getElementById('btn-open-reset-modal').addEventListener('click', () => openModal('modal-reset-confirm'));
+        document.getElementById('btn-confirm-hard-reset').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state = getDefaultState();
+            closeModal('modal-reset-confirm');
+            initAuth();
+            showToast('Dados locais apagados. Crie sua nova senha.');
+        });
+
+        // =====================================================================
+        // GERENCIADOR POMODORO POR CICLOS CONECTADO ÀS MATÉRIAS
+        // =====================================================================
+        let pomo = {
+            running: false,
+            phase: 'focus', // 'focus' | 'short' | 'long'
+            currentCycle: 1,
+            completedToday: 0,
+            secondsLeft: 25 * 60,
+            totalSeconds: 25 * 60,
+            interval: null
+        };
+
+        function getPomoConfig() {
+            return {
+                focus: Math.max(1, parseInt(document.getElementById('pomo-cfg-focus').value) || 25),
+                short: Math.max(1, parseInt(document.getElementById('pomo-cfg-short').value) || 5),
+                long: Math.max(1, parseInt(document.getElementById('pomo-cfg-long').value) || 15),
+                cycles: Math.max(1, parseInt(document.getElementById('pomo-cfg-cycles').value) || 4)
+            };
+        }
+
+        function renderPomodoro() {
+            const cfg = getPomoConfig();
+            const ctx = getActiveContextData();
+
+            // Garantir que há uma matéria selecionada válida no modo atual
+            if (!ctx.subjects.find(s => s.id === state.selectedPomoSubjectId)) {
+                state.selectedPomoSubjectId = ctx.subjects[0] ? ctx.subjects[0].id : '';
+                state.selectedPomoTopicId = '';
+            }
+
+            const activeSubj = ctx.subjects.find(s => s.id === state.selectedPomoSubjectId);
+
+            // Pílulas de Matérias / Frentes
+            const pillsEl = document.getElementById('pomo-subjects-pills');
+            pillsEl.innerHTML = ctx.subjects.map((s, idx) => {
+                const isSelected = s.id === state.selectedPomoSubjectId;
+                const dotColor = CYCLE_COLORS[idx % CYCLE_COLORS.length];
+                return `
+                    <button type="button" onclick="selectPomoSubject('${s.id}')" 
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-2 ${isSelected ? 'bg-white text-[#141136] shadow-md' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">
+                        <span class="w-2 h-2 rounded-full" style="background-color: ${dotColor}"></span>
+                        <span>${s.name}</span>
+                    </button>
+                `;
+            }).join('') + `
+                <button type="button" onclick="switchView('ciclo')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/15 text-indigo-200 border border-white/15 transition">
+                    + Gerenciar matérias
+                </button>
+            `;
+
+            // Select de Assuntos da Semana da matéria ativa
+            const topicSelect = document.getElementById('pomo-topic-select');
+            if (activeSubj) {
+                document.getElementById('pomo-selected-title').textContent = activeSubj.name;
+                topicSelect.innerHTML = `<option value="">Estudo geral — ${activeSubj.name}</option>` +
+                    activeSubj.topics.map(t => `<option value="${t.id}" ${t.id === state.selectedPomoTopicId ? 'selected' : ''}>${t.done ? '✓ ' : '• '}${t.title}</option>`).join('');
+            } else {
+                document.getElementById('pomo-selected-title').textContent = 'Sessão Livre';
+                topicSelect.innerHTML = `<option value="">Sessão livre</option>`;
+            }
+
+            // Visor do relógio e anel SVG
+            const mins = Math.floor(pomo.secondsLeft / 60).toString().padStart(2, '0');
+            const secs = (pomo.secondsLeft % 60).toString().padStart(2, '0');
+            document.getElementById('pomo-time-display').textContent = `${mins}:${secs}`;
+            document.getElementById('pomo-cycle-indicator').textContent = `Ciclo ${pomo.currentCycle} de ${cfg.cycles}`;
+            document.getElementById('pomo-completed-today-label').textContent = `${pomo.completedToday} ciclo(s) completo(s) hoje`;
+
+            const phasePill = document.getElementById('pomo-phase-pill');
+            const ring = document.getElementById('pomo-progress-ring');
+            if (pomo.phase === 'focus') {
+                phasePill.textContent = 'FOCO';
+                phasePill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 mb-1';
+                ring.setAttribute('stroke', '#6366F1');
+            } else if (pomo.phase === 'short') {
+                phasePill.textContent = 'PAUSA CURTA';
+                phasePill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 mb-1';
+                ring.setAttribute('stroke', '#10B981');
+            } else {
+                phasePill.textContent = 'PAUSA LONGA';
+                phasePill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-amber-500/30 text-amber-200 border border-amber-400/30 mb-1';
+                ring.setAttribute('stroke', '#F59E0B');
+            }
+
+            const circumference = 490.08;
+            const ratio = pomo.totalSeconds > 0 ? (pomo.secondsLeft / pomo.totalSeconds) : 1;
+            ring.style.strokeDashoffset = circumference * (1 - ratio);
+
+            document.getElementById('btn-pomo-toggle-text').textContent = pomo.running ? 'Pausar' : 'Iniciar';
+        }
+
+        window.selectPomoSubject = function(subjId) {
+            state.selectedPomoSubjectId = subjId;
+            state.selectedPomoTopicId = '';
+            saveState();
+            renderPomodoro();
+        };
+
+        document.getElementById('pomo-topic-select').addEventListener('change', (e) => {
+            state.selectedPomoTopicId = e.target.value;
+            saveState();
+        });
+
+        function handlePomodoroStepComplete(creditMinutes = true) {
+            clearInterval(pomo.interval);
+            pomo.running = false;
+            const cfg = getPomoConfig();
+
+            if (document.getElementById('pomo-sound-enabled').checked) {
+                playChimeAlarm();
+            }
+
+            if (pomo.phase === 'focus') {
+                pomo.completedToday++;
+                const ctx = getActiveContextData();
+                const subj = ctx.subjects.find(s => s.id === state.selectedPomoSubjectId);
+
+                if (subj && creditMinutes) {
+                    const addedHours = cfg.focus / 60;
+                    subj.doneHours = Math.round(((subj.doneHours || 0) + addedHours) * 100) / 100;
+                    saveState();
+                }
+
+                // Preparar próxima etapa (pausa longa se atingiu ciclos, senão pausa curta)
+                if (pomo.currentCycle >= cfg.cycles) {
+                    pomo.phase = 'long';
+                    pomo.secondsLeft = cfg.long * 60;
+                    pomo.totalSeconds = cfg.long * 60;
+                } else {
+                    pomo.phase = 'short';
+                    pomo.secondsLeft = cfg.short * 60;
+                    pomo.totalSeconds = cfg.short * 60;
+                }
+
+                // Abrir modal rápido de conclusão de ciclo
+                const topic = subj ? subj.topics.find(t => t.id === state.selectedPomoTopicId) : null;
+                document.getElementById('pomo-finish-summary').textContent = subj
+                    ? `+${cfg.focus} minutos creditados automaticamente em "${subj.name}"!`
+                    : `Sessão de foco de ${cfg.focus} minutos finalizada!`;
+
+                const topicBox = document.getElementById('pomo-finish-topic-box');
+                if (topic && !topic.done) {
+                    topicBox.classList.remove('hidden');
+                    document.getElementById('lbl-pomo-complete-topic').textContent = `Marcar assunto "${topic.title}" como concluído`;
+                    document.getElementById('chk-pomo-complete-topic').checked = true;
+                } else {
+                    topicBox.classList.add('hidden');
+                }
+
+                renderAll();
+                openModal('modal-pomo-finish');
+            } else {
+                // Fim da pausa -> avança ciclo e volta para Foco
+                if (pomo.phase === 'long') {
+                    pomo.currentCycle = 1;
+                } else {
+                    pomo.currentCycle++;
+                }
+                pomo.phase = 'focus';
+                pomo.secondsLeft = cfg.focus * 60;
+                pomo.totalSeconds = cfg.focus * 60;
+                renderPomodoro();
+                showToast('Pausa encerrada! Pronto para o próximo ciclo de foco.');
+            }
+        }
+
+        document.getElementById('btn-pomo-finish-confirm').addEventListener('click', () => {
+            const ctx = getActiveContextData();
+            const subj = ctx.subjects.find(s => s.id === state.selectedPomoSubjectId);
+            const topic = subj ? subj.topics.find(t => t.id === state.selectedPomoTopicId) : null;
+            if (topic && document.getElementById('chk-pomo-complete-topic').checked) {
+                topic.done = true;
+                saveState();
+            }
+            closeModal('modal-pomo-finish');
+            renderAll();
+            // Inicia contagem da pausa automaticamente
+            togglePomoTimer();
+        });
+
+        function togglePomoTimer() {
+            if (pomo.running) {
+                clearInterval(pomo.interval);
+                pomo.running = false;
+                renderPomodoro();
+                return;
+            }
+            pomo.running = true;
+            renderPomodoro();
+            pomo.interval = setInterval(() => {
+                if (pomo.secondsLeft > 0) {
+                    pomo.secondsLeft--;
+                    renderPomodoro();
+                } else {
+                    handlePomodoroStepComplete(true);
+                }
+            }, 1000);
+        }
+
+        document.getElementById('btn-pomo-toggle').addEventListener('click', togglePomoTimer);
+        document.getElementById('btn-pomo-reset').addEventListener('click', () => {
+            clearInterval(pomo.interval);
+            pomo.running = false;
+            const cfg = getPomoConfig();
+            const mins = pomo.phase === 'focus' ? cfg.focus : (pomo.phase === 'short' ? cfg.short : cfg.long);
+            pomo.secondsLeft = mins * 60;
+            pomo.totalSeconds = mins * 60;
+            renderPomodoro();
+        });
+        document.getElementById('btn-pomo-skip').addEventListener('click', () => handlePomodoroStepComplete(false));
+        document.getElementById('btn-pomo-test-sound').addEventListener('click', () => {
+            playChimeAlarm();
+            showToast('Alarme sonoro testado!');
+        });
+
+        ['pomo-cfg-focus', 'pomo-cfg-short', 'pomo-cfg-long', 'pomo-cfg-cycles'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                if (!pomo.running) {
+                    const cfg = getPomoConfig();
+                    const mins = pomo.phase === 'focus' ? cfg.focus : (pomo.phase === 'short' ? cfg.short : cfg.long);
+                    pomo.secondsLeft = mins * 60;
+                    pomo.totalSeconds = mins * 60;
+                    renderPomodoro();
+                }
+            });
+        });
+
+        // =====================================================================
+        // RENDERIZAÇÃO: VISÃO GERAL & CICLO DE MATÉRIAS / FÉRIAS
+        // =====================================================================
+        function renderOverview() {
+            const ctx = getActiveContextData();
+            const isFerias = state.globalMode === 'ferias';
+
+            document.getElementById('active-context-badge').textContent = isFerias ? '🌴 Férias & Desenvolvimento' : '📚 Semestre Rolando';
+            document.getElementById('ferias-welcome-pill').classList.toggle('hidden', !isFerias);
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('header-today-subtitle').textContent = `${dateStr.charAt(0).toUpperCase() + dateStr.slice(1)} • rotina ativa: ${isFerias ? 'Férias' : (state.semestreSubmode === 'aula' ? 'Semana de Aula' : 'Fim de Semana')}`;
+
+            // KPI 1: Horas na Semana
+            const totalPlanned = ctx.subjects.reduce((acc, s) => acc + (parseFloat(s.targetHours) || 0), 0);
+            const totalDone = ctx.subjects.reduce((acc, s) => acc + (parseFloat(s.doneHours) || 0), 0);
+            const hoursPct = totalPlanned > 0 ? Math.round((totalDone / totalPlanned) * 100) : 0;
+            document.getElementById('kpi-weekly-hours').textContent = `${formatHours(totalDone)} / ${formatHours(totalPlanned)}`;
+            document.getElementById('kpi-weekly-hours-sub').textContent = `${hoursPct}% da meta semanal cumprida`;
+
+            // KPI 2: Precisão em Questões na semana
+            let qT = 0, qC = 0;
+            DAYS.forEach(d => {
+                const c = ctx.checkins[d.key];
+                if (c) { qT += (c.qTotal || 0); qC += (c.qCorrect || 0); }
+            });
+            document.getElementById('kpi-accuracy').textContent = qT > 0 ? `${Math.round((qC / qT) * 100)}%` : '—';
+            document.getElementById('kpi-accuracy-sub').textContent = qT > 0 ? `${qC} acertos de ${qT} questões` : 'Nenhuma questão registrada';
+
+            // KPI 3: Check-ins
+            let checkCount = 0;
+            DAYS.forEach(d => {
+                const c = ctx.checkins[d.key];
+                if (c && (c.sleep || c.gym !== null || c.prod || c.anx)) checkCount++;
+            });
+            document.getElementById('kpi-checkins').textContent = `${checkCount}/7`;
+
+            // KPI 4: Prazos Críticos
+            const criticalDeadlines = state.deadlines.filter(dl => !dl.completed && getDaysDiff(dl.date) <= 7).length;
+            document.getElementById('kpi-fourth-val').textContent = criticalDeadlines;
+
+            // Barras de Progresso do Ciclo na Visão Geral
+            const barsEl = document.getElementById('overview-subjects-bars');
+            document.getElementById('overview-cycle-title').textContent = isFerias ? 'Metas de Férias (Leitura, Idiomas & Revisão)' : 'Progresso do Ciclo de Matérias';
+            if (ctx.subjects.length === 0) {
+                barsEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Nenhuma matéria cadastrada ainda.</p>`;
+            } else {
+                barsEl.innerHTML = ctx.subjects.map((s, idx) => {
+                    const pct = s.targetHours > 0 ? Math.min(100, Math.round((s.doneHours / s.targetHours) * 100)) : 0;
+                    const color = CYCLE_COLORS[idx % CYCLE_COLORS.length];
+                    const topicsDone = s.topics.filter(t => t.done).length;
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full" style="background:${color}"></span>
+                                    <span class="font-bold text-slate-800">${s.name}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-600">Peso ${s.weight}</span>
+                                </div>
+                                <span class="font-bold text-slate-700">${formatHours(s.doneHours)} / ${formatHours(s.targetHours)} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${color}"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-slate-500">
+                                <span>${s.category}</span>
+                                <span>${topicsDone}/${s.topics.length} assuntos concluídos</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Meta Semanal de 80% (Blocos de Segunda a Domingo)
+            const schedMap = getActiveScheduleMap();
+            let totalBlocks = 0, doneBlocks = 0;
+            DAYS.forEach(d => {
+                const list = schedMap[d.key] || [];
+                totalBlocks += list.length;
+                doneBlocks += list.filter(b => b.completed).length;
+            });
+            const weekPct = totalBlocks > 0 ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
+            document.getElementById('overview-week-pct').textContent = `${weekPct}%`;
+            const wBar = document.getElementById('overview-week-bar');
+            wBar.style.width = `${weekPct}%`;
+            wBar.className = `h-full rounded-full transition-all duration-500 ${weekPct >= 80 && totalBlocks > 0 ? 'bg-emerald-500' : 'bg-indigoBrand-600'}`;
+            document.getElementById('overview-week-counts').textContent = `${doneBlocks} de ${totalBlocks} blocos concluídos`;
+            document.getElementById('overview-reward-unlocked-pill').classList.toggle('hidden', !(weekPct >= 80 && totalBlocks > 0));
+
+            const rewardInp = document.getElementById('input-weekly-reward');
+            if (document.activeElement !== rewardInp) {
+                rewardInp.value = ctx.weeklyReward || '';
+            }
+
+            // Blocos de Hoje
+            const todayBlocks = [...(schedMap[state.activeDay] || [])].sort((a, b) => a.start.localeCompare(b.start));
+            const todayEl = document.getElementById('overview-today-blocks');
+            if (todayBlocks.length === 0) {
+                todayEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6 border border-dashed border-slate-200 rounded-xl">Nenhum bloco agendado para hoje.</p>`;
+            } else {
+                todayEl.innerHTML = todayBlocks.map(b => `
+                    <div onclick="toggleScheduleBlock('${b.id}')" class="cursor-pointer p-2.5 rounded-xl border border-slate-100 bg-slate-50 hover:bg-slate-100 transition flex items-center justify-between gap-2 ${b.completed ? 'opacity-60' : ''}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-md border flex items-center justify-center ${b.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}">
+                                ${b.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                            </span>
+                            <div>
+                                <span class="font-mono text-[11px] font-bold text-indigoBrand-600">${b.start} – ${b.end}</span>
+                                <p class="text-xs font-semibold text-slate-800 ${b.completed ? 'line-through' : ''}">${b.title}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        document.getElementById('input-weekly-reward').addEventListener('change', (e) => {
+            getActiveContextData().weeklyReward = e.target.value;
+            saveState();
+            showToast('Recompensa semanal atualizada!');
+        });
+
+        // =====================================================================
+        // PÍLULA 2: PLANEJADOR SEMANAL POR MATÉRIA (CICLO DE ESTUDOS)
+        // =====================================================================
+        function renderCycleView() {
+            const ctx = getActiveContextData();
+            const isFerias = state.globalMode === 'ferias';
+
+            document.getElementById('ciclo-page-title').textContent = isFerias ? 'Planejador de Férias (Leitura, Idiomas & Revisão)' : 'Ciclo de Estudos & Metas Semanais';
+            document.getElementById('btn-new-subject-label').textContent = isFerias ? 'Nova Frente de Férias' : 'Nova Matéria no Ciclo';
+
+            const totalPlanned = ctx.subjects.reduce((acc, s) => acc + (parseFloat(s.targetHours) || 0), 0);
+            const totalDone = ctx.subjects.reduce((acc, s) => acc + (parseFloat(s.doneHours) || 0), 0);
+            const pctTotal = totalPlanned > 0 ? Math.round((totalDone / totalPlanned) * 100) : 0;
+
+            let topicsTotal = 0, topicsDone = 0;
+            ctx.subjects.forEach(s => {
+                topicsTotal += s.topics.length;
+                topicsDone += s.topics.filter(t => t.done).length;
+            });
+
+            document.getElementById('cycle-summary-planned').textContent = formatHours(totalPlanned);
+            document.getElementById('cycle-summary-done').textContent = `${formatHours(totalDone)} (${pctTotal}%)`;
+            document.getElementById('cycle-summary-topics').textContent = `${topicsDone} / ${topicsTotal}`;
+
+            // Barra segmentada por peso
+            const totalWeight = ctx.subjects.reduce((acc, s) => acc + (parseInt(s.weight) || 1), 0);
+            const distBar = document.getElementById('cycle-weight-distribution-bar');
+            const distLegend = document.getElementById('cycle-weight-legend');
+
+            if (totalWeight === 0 || ctx.subjects.length === 0) {
+                distBar.innerHTML = '';
+                distLegend.innerHTML = '<span class="text-slate-400">Adicione matérias para visualizar a proporção.</span>';
+            } else {
+                distBar.innerHTML = ctx.subjects.map((s, idx) => {
+                    const share = ((s.weight / totalWeight) * 100).toFixed(1);
+                    const color = CYCLE_COLORS[idx % CYCLE_COLORS.length];
+                    return `<div style="width:${share}%; background:${color}" title="${s.name}: ${share}% do ciclo (Peso ${s.weight})"></div>`;
+                }).join('');
+
+                distLegend.innerHTML = ctx.subjects.map((s, idx) => {
+                    const share = Math.round((s.weight / totalWeight) * 100);
+                    const color = CYCLE_COLORS[idx % CYCLE_COLORS.length];
+                    return `
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background:${color}"></span>
+                            <span>${s.name} (${share}%)</span>
+                        </span>
+                    `;
+                }).join('');
+            }
+
+            // Cards das Matérias / Frentes
+            const grid = document.getElementById('cycle-subjects-grid');
+            grid.innerHTML = ctx.subjects.map((s, idx) => {
+                const color = CYCLE_COLORS[idx % CYCLE_COLORS.length];
+                const pct = s.targetHours > 0 ? Math.min(100, Math.round((s.doneHours / s.targetHours) * 100)) : 0;
+
+                const topicsHtml = s.topics.map(t => `
+                    <div class="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg hover:bg-slate-50 group">
+                        <label class="flex items-center gap-2 cursor-pointer text-xs flex-1 ${t.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
+                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCycleTopic('${s.id}', '${t.id}')" class="rounded text-indigoBrand-600">
+                            <span>${t.title}</span>
+                        </label>
+                        <button onclick="deleteCycleTopic('${s.id}', '${t.id}')" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 transition">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
+                                        <h3 class="font-heading text-base font-extrabold text-slate-900">${s.name}</h3>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${s.category}</span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigoBrand-50 text-indigoBrand-700">Peso ${s.weight}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openEditSubjectModal('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                    <button onclick="deleteSubject('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Barra de Horas da Semana -->
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-bold text-slate-700">${formatHours(s.doneHours)} / ${formatHours(s.targetHours)}</span>
+                                    <span class="font-extrabold" style="color:${color}">${pct}%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${color}"></div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="adjustSubjectHours('${s.id}', -0.25)" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-100">-15m</button>
+                                        <button onclick="adjustSubjectHours('${s.id}', 0.25)" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-100">+15m</button>
+                                    </div>
+                                    <button onclick="startPomodoroForSubject('${s.id}')" class="px-2.5 py-1 rounded-lg bg-[#141136] text-white text-[11px] font-bold flex items-center gap-1 hover:bg-indigoBrand-700 transition">
+                                        <i data-lucide="play" class="w-3 h-3"></i>
+                                        <span>Focar agora</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Checklist de Assuntos / Tópicos da Semana -->
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Assuntos / Metas da Semana</p>
+                                <div class="space-y-0.5 max-h-40 overflow-y-auto">
+                                    ${topicsHtml || '<p class="text-xs text-slate-400 italic py-2">Nenhum assunto listado.</p>'}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Adicionar novo assunto rápido -->
+                        <form onsubmit="addCycleTopic(event, '${s.id}')" class="flex gap-1.5 pt-2 border-t border-slate-100">
+                            <input type="text" id="new-topic-input-${s.id}" placeholder="Adicionar assunto/capítulo..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigoBrand-600">
+                            <button type="submit" class="px-3 py-1.5 rounded-xl bg-indigoBrand-50 hover:bg-indigoBrand-100 text-indigoBrand-700 text-xs font-bold">+</button>
+                        </form>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('btn-open-new-subject').addEventListener('click', () => {
+            document.getElementById('modal-subject-title').textContent = state.globalMode === 'ferias' ? 'Nova Frente de Férias' : 'Nova Matéria no Ciclo';
+            document.getElementById('subj-id').value = '';
+            document.getElementById('subj-name').value = '';
+            document.getElementById('subj-target-hours').value = 4;
+            document.getElementById('subj-done-hours').value = 0;
+
+            const catSel = document.getElementById('subj-category');
+            if (state.globalMode === 'ferias') {
+                catSel.innerHTML = `
+                    <option value="Leitura">Leitura</option>
+                    <option value="Língua Estrangeira">Língua Estrangeira</option>
+                    <option value="Aperfeiçoamento Pessoal">Aperfeiçoamento Pessoal</option>
+                    <option value="Rever / Adiantar Matéria">Rever / Adiantar Matéria</option>
+                `;
+            } else {
+                catSel.innerHTML = `
+                    <option value="Disciplina Regular">Disciplina Regular</option>
+                    <option value="Morfofuncional / Prática">Morfofuncional / Prática</option>
+                    <option value="Optativa / Liga / Pesquisa">Optativa / Liga / Pesquisa</option>
+                `;
+            }
+            openModal('modal-subject');
+        });
+
+        window.openEditSubjectModal = function(id) {
+            const ctx = getActiveContextData();
+            const s = ctx.subjects.find(item => item.id === id);
+            if (!s) return;
+            document.getElementById('btn-open-new-subject').click();
+            document.getElementById('modal-subject-title').textContent = 'Editar Matéria / Frente';
+            document.getElementById('subj-id').value = s.id;
+            document.getElementById('subj-name').value = s.name;
+            document.getElementById('subj-category').value = s.category;
+            document.getElementById('subj-weight').value = s.weight;
+            document.getElementById('subj-target-hours').value = s.targetHours;
+            document.getElementById('subj-done-hours').value = s.doneHours;
+        };
+
+        document.getElementById('form-subject').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ctx = getActiveContextData();
+            const id = document.getElementById('subj-id').value;
+            const payload = {
+                name: document.getElementById('subj-name').value.trim(),
+                category: document.getElementById('subj-category').value,
+                weight: parseInt(document.getElementById('subj-weight').value) || 3,
+                targetHours: parseFloat(document.getElementById('subj-target-hours').value) || 4,
+                doneHours: parseFloat(document.getElementById('subj-done-hours').value) || 0
+            };
+
+            if (id) {
+                const idx = ctx.subjects.findIndex(s => s.id === id);
+                if (idx !== -1) ctx.subjects[idx] = { ...ctx.subjects[idx], ...payload };
+            } else {
+                ctx.subjects.push({ id: 'sub-' + Date.now(), ...payload, topics: [] });
+            }
+
+            saveState();
+            closeModal('modal-subject');
+            renderAll();
+            showToast('Matéria salva no ciclo semanal!');
+        });
+
+        window.deleteSubject = function(id) {
+            const ctx = getActiveContextData();
+            ctx.subjects = ctx.subjects.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+        };
+
+        window.adjustSubjectHours = function(id, delta) {
+            const ctx = getActiveContextData();
+            const s = ctx.subjects.find(item => item.id === id);
+            if (!s) return;
+            s.doneHours = Math.max(0, Math.round(((s.doneHours || 0) + delta) * 100) / 100);
+            saveState();
+            renderAll();
+        };
+
+        window.addCycleTopic = function(e, subjId) {
+            e.preventDefault();
+            const inp = document.getElementById(`new-topic-input-${subjId}`);
+            const text = inp.value.trim();
+            if (!text) return;
+            const ctx = getActiveContextData();
+            const s = ctx.subjects.find(item => item.id === subjId);
+            if (s) {
+                s.topics.push({ id: 'top-' + Date.now(), title: text, done: false });
+                inp.value = '';
+                saveState();
+                renderAll();
+            }
+        };
+
+        window.toggleCycleTopic = function(subjId, topicId) {
+            const ctx = getActiveContextData();
+            const s = ctx.subjects.find(item => item.id === subjId);
+            const t = s ? s.topics.find(item => item.id === topicId) : null;
+            if (t) {
+                t.done = !t.done;
+                saveState();
+                renderAll();
+            }
+        };
+
+        window.deleteCycleTopic = function(subjId, topicId) {
+            const ctx = getActiveContextData();
+            const s = ctx.subjects.find(item => item.id === subjId);
+            if (s) {
+                s.topics = s.topics.filter(t => t.id !== topicId);
+                saveState();
+                renderAll();
+            }
+        };
+
+        window.startPomodoroForSubject = function(subjId) {
+            state.selectedPomoSubjectId = subjId;
+            state.selectedPomoTopicId = '';
+            saveState();
+            switchView('visao');
+            showToast('Matéria carregada no Pomodoro!');
+        };
+
+        document.getElementById('btn-reset-cycle-hours').addEventListener('click', () => {
+            const ctx = getActiveContextData();
+            ctx.subjects.forEach(s => { s.doneHours = 0; });
+            saveState();
+            renderAll();
+            showToast('Horas da semana zeradas! Pronto para um novo ciclo.');
+        });
+
+        // =====================================================================
+        // PÍLULA 3: CRONOGRAMAS & ROTINA DIÁRIA (SEGUNDA A DOMINGO)
+        // =====================================================================
+        function renderCronogramasView() {
+            const isFerias = state.globalMode === 'ferias';
+            document.getElementById('semestre-submode-switcher').classList.toggle('hidden', isFerias);
+
+            document.querySelectorAll('.submode-btn').forEach(btn => {
+                const active = btn.dataset.submode === state.semestreSubmode;
+                btn.className = active
+                    ? 'submode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigoBrand-50 text-indigoBrand-700 transition'
+                    : 'submode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            });
+
+            const schedMap = getActiveScheduleMap();
+
+            // Barra de dias (Segunda a Domingo)
+            const daysBar = document.getElementById('crono-days-bar');
+            daysBar.innerHTML = DAYS.map(d => {
+                const list = schedMap[d.key] || [];
+                const active = d.key === state.activeDay;
+                return `
+                    <button onclick="selectScheduleDay('${d.key}')" class="py-2.5 px-2 rounded-xl text-center transition ${active ? 'bg-indigoBrand-600 text-white shadow-sm' : 'hover:bg-slate-100 text-slate-700'}">
+                        <div class="text-xs font-extrabold">${d.short}</div>
+                        <div class="text-[10px] ${active ? 'text-indigo-200' : 'text-slate-400'} mt-0.5">${list.length} bloco(s)</div>
+                    </button>
+                `;
+            }).join('');
+
+            const dayObj = DAYS.find(d => d.key === state.activeDay);
+            document.getElementById('crono-selected-day-title').textContent = dayObj.full;
+
+            const blocks = [...(schedMap[state.activeDay] || [])].sort((a, b) => a.start.localeCompare(b.start));
+            const listEl = document.getElementById('crono-day-blocks-list');
+
+            if (blocks.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl text-xs text-slate-400">Nenhum bloco cadastrado para ${dayObj.full}. Clique em "Adicionar bloco".</div>`;
+            } else {
+                listEl.innerHTML = blocks.map(b => {
+                    const catColors = {
+                        estudo: 'bg-indigoBrand-50 text-indigoBrand-700 border-indigoBrand-200',
+                        casa: 'bg-amber-50 text-amber-800 border-amber-200',
+                        ferias_dev: 'bg-purple-50 text-purple-700 border-purple-200',
+                        projetos: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    };
+                    const badgeCls = catColors[b.category] || catColors.estudo;
+                    return `
+                        <div class="p-3.5 rounded-2xl border border-slate-200 bg-white hover:shadow-sm transition flex items-center justify-between gap-3 ${b.completed ? 'opacity-60 bg-slate-50' : ''}">
+                            <div class="flex items-start gap-3">
+                                <button onclick="toggleScheduleBlock('${b.id}')" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${b.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}">
+                                    ${b.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                                </button>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-mono text-xs font-bold text-slate-600">${b.start} – ${b.end}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${b.subcat || b.category}</span>
+                                    </div>
+                                    <p class="text-sm font-semibold text-slate-800 mt-1 ${b.completed ? 'line-through text-slate-500' : ''}">${b.title}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="openEditScheduleBlock('${b.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deleteScheduleBlock('${b.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Métricas de Questões & Check-in Bem-Estar do Dia
+            const ctx = getActiveContextData();
+            const chk = ctx.checkins[state.activeDay];
+            document.getElementById('day-metric-method').value = chk.method || 'Resolução de Questões';
+            document.getElementById('day-metric-q-total').value = chk.qTotal || 0;
+            document.getElementById('day-metric-q-correct').value = chk.qCorrect || 0;
+
+            const acc = chk.qTotal > 0 ? Math.round((chk.qCorrect / chk.qTotal) * 100) : 0;
+            document.getElementById('crono-day-accuracy-badge').textContent = `${acc}% Acerto`;
+
+            // Botões Sono
+            document.querySelectorAll('.checkin-sleep-btn').forEach(btn => {
+                const active = chk.sleep === btn.dataset.sleep;
+                btn.className = active
+                    ? 'checkin-sleep-btn py-1.5 rounded-lg text-xs font-bold bg-indigoBrand-600 text-white shadow-xs transition'
+                    : 'checkin-sleep-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/70 transition';
+            });
+
+            // Botões Academia
+            document.querySelectorAll('.checkin-gym-btn').forEach(btn => {
+                const val = btn.dataset.gym === 'true';
+                const active = chk.gym === val;
+                btn.className = active
+                    ? `checkin-gym-btn py-1.5 rounded-lg text-xs font-bold ${val ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-white'} shadow-xs transition`
+                    : 'checkin-gym-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-white/70 transition';
+            });
+
+            // Produtividade
+            document.getElementById('checkin-prod-label').textContent = chk.prod ? `${chk.prod}/5` : '—';
+            document.querySelectorAll('.checkin-prod-btn').forEach(btn => {
+                const active = chk.prod === parseInt(btn.dataset.prod);
+                btn.className = active
+                    ? 'checkin-prod-btn py-1.5 rounded-lg bg-indigoBrand-600 text-white text-xs font-bold'
+                    : 'checkin-prod-btn py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50';
+            });
+
+            // Ansiedade
+            document.getElementById('checkin-anx-label').textContent = chk.anx ? `${chk.anx}/5` : '—';
+            document.querySelectorAll('.checkin-anx-btn').forEach(btn => {
+                const v = parseInt(btn.dataset.anx);
+                const active = chk.anx === v;
+                btn.className = active
+                    ? `checkin-anx-btn py-1.5 rounded-lg ${v >= 4 ? 'bg-rose-600' : 'bg-amber-500'} text-white text-xs font-bold`
+                    : 'checkin-anx-btn py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50';
+            });
+        }
+
+        window.selectScheduleDay = function(dayKey) {
+            state.activeDay = dayKey;
+            saveState();
+            renderAll();
+        };
+
+        document.querySelectorAll('.submode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.semestreSubmode = btn.dataset.submode;
+                saveState();
+                renderAll();
+            });
+        });
+
+        document.getElementById('btn-add-schedule-block').addEventListener('click', () => {
+            document.getElementById('modal-sched-title').textContent = 'Adicionar Bloco de Horário';
+            document.getElementById('sched-id').value = '';
+            document.getElementById('sched-title').value = '';
+            document.getElementById('sched-subcat').value = '';
+            openModal('modal-schedule-block');
+        });
+
+        window.openEditScheduleBlock = function(id) {
+            const b = getActiveScheduleMap()[state.activeDay].find(x => x.id === id);
+            if (!b) return;
+            document.getElementById('modal-sched-title').textContent = 'Editar Bloco';
+            document.getElementById('sched-id').value = b.id;
+            document.getElementById('sched-start').value = b.start;
+            document.getElementById('sched-end').value = b.end;
+            document.getElementById('sched-category').value = b.category;
+            document.getElementById('sched-subcat').value = b.subcat || '';
+            document.getElementById('sched-title').value = b.title;
+            openModal('modal-schedule-block');
+        };
+
+        document.getElementById('form-schedule-block').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const list = getActiveScheduleMap()[state.activeDay];
+            const id = document.getElementById('sched-id').value;
+            const payload = {
+                start: document.getElementById('sched-start').value,
+                end: document.getElementById('sched-end').value,
+                category: document.getElementById('sched-category').value,
+                subcat: document.getElementById('sched-subcat').value.trim() || 'Rotina',
+                title: document.getElementById('sched-title').value.trim()
+            };
+            if (id) {
+                const idx = list.findIndex(x => x.id === id);
+                if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+            } else {
+                list.push({ id: 'blk-' + Date.now(), ...payload, completed: false });
+            }
+            saveState();
+            closeModal('modal-schedule-block');
+            renderAll();
+            showToast('Bloco salvo!');
+        });
+
+        window.toggleScheduleBlock = function(id) {
+            const list = getActiveScheduleMap()[state.activeDay];
+            const b = list.find(x => x.id === id);
+            if (b) { b.completed = !b.completed; saveState(); renderAll(); }
+        };
+
+        window.deleteScheduleBlock = function(id) {
+            const map = getActiveScheduleMap();
+            map[state.activeDay] = map[state.activeDay].filter(x => x.id !== id);
+            saveState();
+            renderAll();
+        };
+
+        document.getElementById('btn-replicate-day').addEventListener('click', () => {
+            const map = getActiveScheduleMap();
+            const src = map[state.activeDay] || [];
+            if (src.length === 0) {
+                showToast('Adicione pelo menos um bloco neste dia antes de replicar.', 'warn');
+                return;
+            }
+            DAYS.forEach(d => {
+                if (d.key !== state.activeDay && (map[d.key] || []).length === 0) {
+                    map[d.key] = src.map((b, i) => ({ ...b, id: `blk-${Date.now()}-${d.key}-${i}`, completed: false }));
+                }
+            });
+            saveState();
+            renderAll();
+            showToast('Blocos replicados para os dias vazios da semana!');
+        });
+
+        // Eventos Questões e Check-in Bem-Estar
+        window.stepDayQuestions = function(field, delta) {
+            const chk = getActiveContextData().checkins[state.activeDay];
+            if (field === 'total') {
+                chk.qTotal = Math.max(0, (chk.qTotal || 0) + delta);
+                if (chk.qCorrect > chk.qTotal) chk.qCorrect = chk.qTotal;
+            } else {
+                chk.qCorrect = Math.max(0, (chk.qCorrect || 0) + delta);
+                if (chk.qCorrect > chk.qTotal) chk.qTotal = chk.qCorrect;
+            }
+            saveState();
+            renderAll();
+        };
+
+        document.getElementById('day-metric-method').addEventListener('change', (e) => {
+            getActiveContextData().checkins[state.activeDay].method = e.target.value;
+            saveState();
+        });
+
+        document.querySelectorAll('.checkin-sleep-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                getActiveContextData().checkins[state.activeDay].sleep = btn.dataset.sleep;
+                saveState();
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.checkin-gym-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                getActiveContextData().checkins[state.activeDay].gym = btn.dataset.gym === 'true';
+                saveState();
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.checkin-prod-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                getActiveContextData().checkins[state.activeDay].prod = parseInt(btn.dataset.prod);
+                saveState();
+                renderAll();
+            });
+        });
+
+        document.querySelectorAll('.checkin-anx-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                getActiveContextData().checkins[state.activeDay].anx = parseInt(btn.dataset.anx);
+                saveState();
+                renderAll();
+            });
+        });
+
+        // =====================================================================
+        // PÍLULA 4: CALENDÁRIO, FALTAS, TRABALHOS, RESUMOS & ESCALA DE URGÊNCIA
+        // =====================================================================
+        function getDaysDiff(dateStr) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const target = new Date(y, m - 1, d);
+            return Math.ceil((target - today) / 86400000);
+        }
+
+        function getUrgencyBadge(daysLeft, completed) {
+            if (completed) {
+                return { label: 'Concluído', cls: 'bg-emerald-100 text-emerald-800', cardBorder: 'border-slate-200 opacity-70', pulse: false };
+            }
+            if (daysLeft < 0) {
+                return { label: `Atrasado (${Math.abs(daysLeft)}d)`, cls: 'bg-slate-800 text-white', cardBorder: 'border-slate-400', pulse: false };
+            }
+            if (daysLeft <= 3) {
+                return { label: daysLeft === 0 ? 'Hoje!' : `Crítico • ${daysLeft}d`, cls: 'bg-red-600 text-white', cardBorder: 'border-red-300 bg-red-50/40', pulse: true };
+            }
+            if (daysLeft <= 7) {
+                return { label: `Urgente • ${daysLeft}d`, cls: 'bg-rose-100 text-rose-800', cardBorder: 'border-rose-200 bg-rose-50/20', pulse: false };
+            }
+            if (daysLeft <= 14) {
+                return { label: `Atenção Alta • ${daysLeft}d`, cls: 'bg-orange-100 text-orange-800', cardBorder: 'border-orange-200', pulse: false };
+            }
+            if (daysLeft <= 30) {
+                return { label: `Atenção • ${daysLeft}d`, cls: 'bg-amber-100 text-amber-800', cardBorder: 'border-amber-200', pulse: false };
+            }
+            return { label: `Tranquilo • ${daysLeft}d`, cls: 'bg-emerald-100 text-emerald-800', cardBorder: 'border-slate-200', pulse: false };
+        }
+
+        function renderAcademicoView() {
+            // 1. Calendário Mensal Visual
+            const year = calendarCursor.getFullYear();
+            const month = calendarCursor.getMonth();
+            const monthName = calendarCursor.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            document.getElementById('calendar-month-year').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+            const firstDay = new Date(year, month, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7; // Segunda = 0
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const todayIso = new Date().toISOString().split('T')[0];
+
+            // Mapear eventos e faltas por data ISO
+            const eventsByDate = {};
+            state.deadlines.forEach(dl => {
+                if (!eventsByDate[dl.date]) eventsByDate[dl.date] = [];
+                eventsByDate[dl.date].push({ kind: 'deadline', title: `${dl.type}: ${dl.title}` });
+            });
+            state.attendance.forEach(att => {
+                (att.logs || []).forEach(logDate => {
+                    if (!eventsByDate[logDate]) eventsByDate[logDate] = [];
+                    eventsByDate[logDate].push({ kind: 'absence', title: `Falta em ${att.subject}` });
+                });
+            });
+
+            let cellsHtml = '';
+            for (let i = 0; i < startOffset; i++) {
+                cellsHtml += `<div></div>`;
+            }
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const evs = eventsByDate[iso] || [];
+                const hasDeadline = evs.some(e => e.kind === 'deadline');
+                const hasAbsence = evs.some(e => e.kind === 'absence');
+                const isSelected = iso === selectedCalendarDate;
+                const isToday = iso === todayIso;
+
+                cellsHtml += `
+                    <button onclick="selectCalendarDay('${iso}')" 
+                        class="h-10 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition relative
+                        ${isSelected ? 'bg-indigoBrand-600 text-white shadow-sm' : (isToday ? 'bg-indigoBrand-50 text-indigoBrand-700 border border-indigoBrand-200' : 'hover:bg-slate-100 text-slate-700')}">
+                        <span>${day}</span>
+                        <div class="flex gap-0.5 mt-0.5">
+                            ${hasDeadline ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-indigoBrand-600'}"></span>` : ''}
+                            ${hasAbsence ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-rose-500'}"></span>` : ''}
+                        </div>
+                    </button>
+                `;
+            }
+            document.getElementById('calendar-days-grid').innerHTML = cellsHtml;
+
+            // Eventos do dia clicado no calendário
+            const selEvs = eventsByDate[selectedCalendarDate] || [];
+            const fmtSel = selectedCalendarDate.split('-').reverse().join('/');
+            document.getElementById('calendar-selected-day-events').innerHTML = selEvs.length === 0
+                ? `<span class="text-slate-500"><strong>${fmtSel}:</strong> Nenhum evento ou falta registrada neste dia.</span>`
+                : `<div class="space-y-1"><strong class="text-slate-800">${fmtSel}:</strong>` +
+                  selEvs.map(e => `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${e.kind === 'absence' ? 'bg-rose-500' : 'bg-indigoBrand-600'}"></span><span>${e.title}</span></div>`).join('') +
+                  `</div>`;
+
+            // 2. Radar de Trabalhos, Provas & Prazos
+            const filter = document.getElementById('filter-deadlines-status').value;
+            let list = [...state.deadlines].sort((a, b) => a.date.localeCompare(b.date));
+            if (filter === 'pendentes') list = list.filter(d => !d.completed);
+            if (filter === 'concluidos') list = list.filter(d => d.completed);
+
+            const radarEl = document.getElementById('radar-deadlines-list');
+            if (list.length === 0) {
+                radarEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-8 border border-dashed border-slate-200 rounded-2xl">Nenhum item nesta visualização.</p>`;
+            } else {
+                radarEl.innerHTML = list.map(dl => {
+                    const daysLeft = getDaysDiff(dl.date);
+                    const urg = getUrgencyBadge(daysLeft, dl.completed);
+                    const dateFmt = dl.date.split('-').reverse().join('/');
+
+                    return `
+                        <div class="p-4 rounded-2xl border ${urg.cardBorder} ${urg.pulse ? 'critical-pulse' : ''} transition space-y-2.5">
+                            <div class="flex flex-wrap items-start justify-between gap-2">
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${urg.cls}">${urg.label}</span>
+                                        <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${dl.subject}</span>
+                                        <span class="px-2 py-0.5 rounded-md bg-indigoBrand-50 text-indigoBrand-700 text-[11px] font-semibold">${dl.type}</span>
+                                        ${dl.points ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">Valor: ${dl.points}</span>` : ''}
+                                        <span class="px-2 py-0.5 rounded-md ${dl.groupMode === 'Em Grupo' ? 'bg-purple-50 text-purple-700' : 'bg-slate-100 text-slate-600'} text-[11px] font-semibold">
+                                            ${dl.groupMode === 'Em Grupo' ? '👥 Em Grupo' : '👤 Individual'}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-heading text-sm sm:text-base font-extrabold text-slate-900 ${dl.completed ? 'line-through text-slate-400' : ''}">${dl.title}</h4>
+                                    <p class="text-xs text-slate-500">Entrega: <strong>${dateFmt}</strong> ${dl.groupMembers ? `• Integrantes: ${dl.groupMembers}` : ''}</p>
+                                </div>
+
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="toggleDeadlineDone('${dl.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border ${dl.completed ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+                                        ${dl.completed ? '✓ Concluído' : 'Concluir'}
+                                    </button>
+                                    <button onclick="deleteDeadlineItem('${dl.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Micro-checklist de Preparação (Resumo + Questões) -->
+                            <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100 text-xs">
+                                <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+                                    <input type="checkbox" ${dl.stepSummary ? 'checked' : ''} onchange="toggleDeadlineStep('${dl.id}', 'stepSummary')" class="rounded text-indigoBrand-600">
+                                    <span>Resumo organizado</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+                                    <input type="checkbox" ${dl.stepQuestions ? 'checked' : ''} onchange="toggleDeadlineStep('${dl.id}', 'stepQuestions')" class="rounded text-indigoBrand-600">
+                                    <span>Questões do assunto feitas</span>
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. Controle de Faltas por Matéria
+            const attEl = document.getElementById('attendance-list');
+            attEl.innerHTML = state.attendance.map(a => {
+                const pct = a.max > 0 ? Math.min(100, Math.round((a.used / a.max) * 100)) : 0;
+                const remaining = Math.max(0, a.max - a.used);
+                const barColor = pct >= 80 ? 'bg-rose-600' : (pct >= 50 ? 'bg-amber-500' : 'bg-emerald-500');
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">${a.subject}</h4>
+                                <p class="text-xs text-slate-500">${a.used} de ${a.max} faltas usadas • Restam <strong>${remaining}</strong></p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="changeAbsence('${a.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">-1</button>
+                                <button onclick="changeAbsence('${a.id}', 1)" class="px-2.5 h-7 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">+1 Falta</button>
+                                <button onclick="deleteAttendance('${a.id}')" class="p-1.5 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('') || `<p class="text-xs text-slate-400 text-center py-6">Nenhuma disciplina cadastrada para controle de faltas.</p>`;
+
+            // 4. Banco de Resumos & Questões por Assunto
+            const sumEl = document.getElementById('summaries-bank-list');
+            sumEl.innerHTML = state.summariesBank.map(item => {
+                const acc = item.qTotal > 0 ? Math.round((item.qCorrect / item.qTotal) * 100) : 0;
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-indigoBrand-50 text-indigoBrand-700">${item.subject}</span>
+                                <h4 class="font-bold text-sm text-slate-900 mt-1">${item.topic}</h4>
+                                ${item.note ? `<p class="text-xs text-slate-500 mt-0.5">📝 ${item.note}</p>` : ''}
+                            </div>
+                            <button onclick="deleteSummaryItem('${item.id}')" class="text-slate-400 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                            <label class="flex items-center gap-1.5 cursor-pointer font-semibold ${item.summaryDone ? 'text-emerald-700' : 'text-slate-600'}">
+                                <input type="checkbox" ${item.summaryDone ? 'checked' : ''} onchange="toggleSummaryDone('${item.id}')" class="rounded text-emerald-600">
+                                <span>${item.summaryDone ? 'Resumo Organizado ✓' : 'Resumo Pendente'}</span>
+                            </label>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-slate-500">Questões: <strong>${item.qCorrect}/${item.qTotal}</strong> (${acc}%)</span>
+                                <button onclick="logTopicQuestion('${item.id}', true)" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">+1 Acerto</button>
+                                <button onclick="logTopicQuestion('${item.id}', false)" class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold border border-rose-200">+1 Erro</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('') || `<p class="text-xs text-slate-400 text-center py-6">Cadastre assuntos para controlar seus resumos e baterias de questões.</p>`;
+        }
+
+        // Eventos Calendário & Acadêmico
+        document.getElementById('btn-cal-prev').addEventListener('click', () => {
+            calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
+            renderAcademicoView();
+        });
+        document.getElementById('btn-cal-next').addEventListener('click', () => {
+            calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+            renderAcademicoView();
+        });
+        document.getElementById('btn-cal-today').addEventListener('click', () => {
+            calendarCursor = new Date();
+            selectedCalendarDate = new Date().toISOString().split('T')[0];
+            renderAcademicoView();
+        });
+        window.selectCalendarDay = function(iso) {
+            selectedCalendarDate = iso;
+            renderAcademicoView();
+        };
+
+        document.getElementById('btn-open-new-deadline').addEventListener('click', () => {
+            document.getElementById('dl-date').value = selectedCalendarDate;
+            openModal('modal-deadline');
+        });
+        document.getElementById('dl-group-mode').addEventListener('change', (e) => {
+            document.getElementById('dl-group-members-box').classList.toggle('hidden', e.target.value !== 'Em Grupo');
+        });
+        document.getElementById('form-deadline').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.deadlines.push({
+                id: 'dl-' + Date.now(),
+                title: document.getElementById('dl-title').value.trim(),
+                subject: document.getElementById('dl-subject').value.trim(),
+                type: document.getElementById('dl-type').value,
+                date: document.getElementById('dl-date').value,
+                points: document.getElementById('dl-points').value.trim(),
+                groupMode: document.getElementById('dl-group-mode').value,
+                groupMembers: document.getElementById('dl-group-members').value.trim(),
+                stepSummary: false,
+                stepQuestions: false,
+                completed: false
+            });
+            e.target.reset();
+            saveState();
+            closeModal('modal-deadline');
+            renderAll();
+            showToast('Adicionado ao calendário e radar!');
+        });
+
+        document.getElementById('filter-deadlines-status').addEventListener('change', renderAcademicoView);
+
+        window.toggleDeadlineDone = function(id) {
+            const d = state.deadlines.find(x => x.id === id);
+            if (d) { d.completed = !d.completed; saveState(); renderAll(); }
+        };
+        window.toggleDeadlineStep = function(id, field) {
+            const d = state.deadlines.find(x => x.id === id);
+            if (d) { d[field] = !d[field]; saveState(); renderAcademicoView(); }
+        };
+        window.deleteDeadlineItem = function(id) {
+            state.deadlines = state.deadlines.filter(x => x.id !== id);
+            saveState();
+            renderAll();
+        };
+
+        // Faltas
+        document.getElementById('btn-open-add-attendance').addEventListener('click', () => openModal('modal-attendance'));
+        document.getElementById('form-attendance').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.attendance.push({
+                id: 'att-' + Date.now(),
+                subject: document.getElementById('att-subject').value.trim(),
+                max: parseInt(document.getElementById('att-max').value) || 15,
+                used: parseInt(document.getElementById('att-used').value) || 0,
+                logs: []
+            });
+            e.target.reset();
+            saveState();
+            closeModal('modal-attendance');
+            renderAcademicoView();
+            showToast('Disciplina adicionada ao controle de faltas!');
+        });
+
+        window.changeAbsence = function(id, delta) {
+            const a = state.attendance.find(x => x.id === id);
+            if (!a) return;
+            a.used = Math.max(0, (a.used || 0) + delta);
+            if (delta > 0) {
+                if (!a.logs) a.logs = [];
+                a.logs.push(selectedCalendarDate);
+                showToast(`Falta registrada em ${a.subject} (${selectedCalendarDate.split('-').reverse().join('/')})`, 'warn');
+            } else if (a.logs && a.logs.length > 0) {
+                a.logs.pop();
+            }
+            saveState();
+            renderAcademicoView();
+        };
+
+        window.deleteAttendance = function(id) {
+            state.attendance = state.attendance.filter(x => x.id !== id);
+            saveState();
+            renderAcademicoView();
+        };
+
+        // Banco de Resumos & Questões
+        document.getElementById('btn-open-add-summary').addEventListener('click', () => openModal('modal-summary'));
+        document.getElementById('form-summary').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.summariesBank.push({
+                id: 'sum-' + Date.now(),
+                subject: document.getElementById('sum-subject').value.trim(),
+                topic: document.getElementById('sum-topic').value.trim(),
+                note: document.getElementById('sum-note').value.trim(),
+                summaryDone: false,
+                qTotal: 0,
+                qCorrect: 0
+            });
+            e.target.reset();
+            saveState();
+            closeModal('modal-summary');
+            renderAcademicoView();
+            showToast('Assunto adicionado ao organizador!');
+        });
+
+        window.toggleSummaryDone = function(id) {
+            const s = state.summariesBank.find(x => x.id === id);
+            if (s) { s.summaryDone = !s.summaryDone; saveState(); renderAcademicoView(); }
+        };
+        window.logTopicQuestion = function(id, isCorrect) {
+            const s = state.summariesBank.find(x => x.id === id);
+            if (s) {
+                s.qTotal = (s.qTotal || 0) + 1;
+                if (isCorrect) s.qCorrect = (s.qCorrect || 0) + 1;
+                saveState();
+                renderAcademicoView();
+            }
+        };
+        window.deleteSummaryItem = function(id) {
+            state.summariesBank = state.summariesBank.filter(x => x.id !== id);
+            saveState();
+            renderAcademicoView();
+        };
+
+        // =====================================================================
+        // NAVEGAÇÃO GLOBAL (SEMESTRE vs FÉRIAS) & PÍLULAS SECUNDÁRIAS
+        // =====================================================================
+        document.querySelectorAll('.global-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.globalMode = btn.dataset.globalMode;
+                saveState();
+                renderAll();
+                showToast(state.globalMode === 'ferias' ? '🌴 Modo Férias ativado!' : '📚 Modo Semestre Rolando ativado!');
+            });
+        });
+
+        window.switchView = function(viewKey) {
+            state.activeView = viewKey;
+            saveState();
+            renderNavigation();
+        };
+
+        document.querySelectorAll('.nav-pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchView(btn.dataset.nav));
+        });
+
+        function renderNavigation() {
+            // 2 Grandes Abas Globais
+            document.querySelectorAll('.global-mode-btn').forEach(btn => {
+                const active = btn.dataset.globalMode === state.globalMode;
+                btn.className = active
+                    ? 'global-mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigoBrand-700 shadow-sm'
+                    : 'global-mode-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
+            });
+
+            // Atualizar label do Ciclo conforme modo
+            document.getElementById('nav-ciclo-label').textContent = state.globalMode === 'ferias'
+                ? 'Metas de Férias (Leitura & Idiomas)'
+                : 'Ciclo & Metas Semanais';
+
+            // Pílulas Secundárias
+            document.querySelectorAll('.nav-pill-btn').forEach(btn => {
+                const active = btn.dataset.nav === state.activeView;
+                btn.className = active
+                    ? 'nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-indigoBrand-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition'
+                    : 'nav-pill-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap transition';
+            });
+
+            document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`view-${state.activeView}`).classList.remove('hidden');
+
+            // Badge de urgências
+            const crit = state.deadlines.filter(dl => !dl.completed && getDaysDiff(dl.date) <= 7).length;
+            const badge = document.getElementById('nav-urgent-badge');
+            if (crit > 0) {
+                badge.textContent = crit;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // EXPORTAR / IMPORTAR BACKUP (.JSON)
+        // =====================================================================
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `life-study-os-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON exportado com sucesso!');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    state = { ...getDefaultState(), ...imported };
+                    saveState();
+                    renderAll();
+                    showToast('Backup restaurado com sucesso!');
+                } catch (err) {
+                    showToast('Arquivo JSON inválido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        function renderAll() {
+            renderNavigation();
+            renderPomodoro();
+            renderOverview();
+            renderCycleView();
+            renderCronogramasView();
+            renderAcademicoView();
+            lucide.createIcons();
+        }
+
+        // Inicializar ao carregar página
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+            initAuth();
+        });
+    </script>
+</body>
+</html>
